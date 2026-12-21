@@ -12,13 +12,26 @@ AI駆動開発（AI-Driven Development）に役立つGitHubリポジトリをは
 
 ```text
 .
-├── README.md                        # 本リポジトリの概要・運用ルール
+├── README.md                                  # 本リポジトリの概要・運用ルール
+├── scripts/
+│   └── fetch_repo_metadata.py                 # GitHub APIで100選＋非推奨枠のメタデータを取得するスクリプト
 ├── resources/
-│   ├── github-repos-100.md          # 初めてのAI駆動開発に役立つGitHubリポジトリ100選（2026年12月版）
-│   └── github-repos-100.csv         # 100選の構造化データ（分析・メタデータ自動取得・記事素材用）
+│   ├── github-repos-100.md                    # 初めてのAI駆動開発に役立つGitHubリポジトリ100選（2026年12月版・API一次確認済）
+│   ├── github-repos-100.csv                   # 100選の構造化データ（スター数・ライセンス・アーカイブ状態等付き）
+│   ├── verification-report-2026-12-21.md      # GitHub API 一次検証レポート（アーカイブ3件・移転4件・Void訂正・ライセンス監査）
+│   └── snapshots/
+│       └── 2026-12-21-github-metadata.json    # API取得時の生JSONスナップショット
 └── articles/
-    ├── editorial-plan.md            # note記事の企画案・連載構成・執筆チェックリスト
-    └── drafts/                      # note記事の下書き・公開原稿
+    ├── editorial-plan.md                      # note記事の企画案・連載構成・執筆チェックリスト
+    └── drafts/                                # note記事の下書き・公開原稿
+```
+
+## メタデータの再取得（スナップショット更新）
+
+`gh` CLIで認証済みの環境から以下を実行すると、100リポジトリおよび追跡対象の非推奨・移行先リポジトリの最新情報を取得し、`resources/github-repos-100.csv` と `resources/snapshots/<YYYY-MM-DD>-github-metadata.json` を更新します。
+
+```bash
+python3 scripts/fetch_repo_metadata.py
 ```
 
 ## 運用・執筆ポリシー
