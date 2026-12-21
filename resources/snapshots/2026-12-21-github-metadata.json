@@ -1,31 +1,9 @@
 {
   "verified_at": "2026-12-21",
-  "fetched_at_utc": "2026-12-21T21:14:09Z",
+  "fetched_at_utc": "2026-12-21T21:22:35Z",
   "repo_count": 100,
-  "tracked_status_count": 9,
-  "archived_in_100": [
-    {
-      "no": 20,
-      "listed_repo": "gsd-build/get-shit-done",
-      "canonical_repo": "gsd-build/get-shit-done",
-      "archived_at": "2026-06-26",
-      "stars": 64020
-    },
-    {
-      "no": 28,
-      "listed_repo": "TabbyML/tabby",
-      "canonical_repo": "TabbyML/tabby",
-      "archived_at": "2026-12-09",
-      "stars": 33920
-    },
-    {
-      "no": 81,
-      "listed_repo": "FlowiseAI/Flowise",
-      "canonical_repo": "FlowiseAI/Flowise",
-      "archived_at": "2026-08-13",
-      "stars": 55625
-    }
-  ],
+  "tracked_status_count": 11,
+  "archived_in_100": [],
   "renamed_in_100": [
     {
       "no": 11,
@@ -91,7 +69,7 @@
         "url": "https://github.com/microsoft/ML-For-Beginners",
         "description": "12 weeks, 26 lessons, 52 quizzes, classic Machine Learning for all",
         "stargazerCount": 92948,
-        "forkCount": 23120,
+        "forkCount": 23121,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-20T06:19:01Z",
@@ -119,7 +97,7 @@
         "url": "https://github.com/microsoft/generative-ai-for-beginners",
         "description": "21 Lessons, Get Started Building with Generative AI ",
         "stargazerCount": 125786,
-        "forkCount": 67974,
+        "forkCount": 67975,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-20T03:28:24Z",
@@ -200,12 +178,12 @@
         "nameWithOwner": "huggingface/agents-course",
         "url": "https://github.com/huggingface/agents-course",
         "description": "This repository contains the Hugging Face Agents Course. ",
-        "stargazerCount": 36907,
+        "stargazerCount": 36908,
         "forkCount": 2651,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-01T00:56:11Z",
-        "updatedAt": "2026-12-21T20:58:48Z",
+        "updatedAt": "2026-12-21T21:18:34Z",
         "primaryLanguage": {
           "name": "MDX"
         },
@@ -284,12 +262,12 @@
         "nameWithOwner": "Shubhamsaboo/awesome-llm-apps",
         "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
         "description": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
-        "stargazerCount": 148793,
-        "forkCount": 21962,
+        "stargazerCount": 148794,
+        "forkCount": 21963,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-21T08:21:56Z",
-        "updatedAt": "2026-12-21T21:07:48Z",
+        "updatedAt": "2026-12-21T21:21:08Z",
         "primaryLanguage": {
           "name": "Python"
         },
@@ -304,24 +282,26 @@
       "no": 10,
       "category_no": 1,
       "category_name": "基礎学習・入門ロードマップ・公式教材",
-      "listed_repo": "artnitolog/awesome-agent-learning",
-      "canonical_repo": "artnitolog/awesome-agent-learning",
+      "listed_repo": "microsoft/ai-agents-for-beginners",
+      "canonical_repo": "microsoft/ai-agents-for-beginners",
       "renamed": false,
       "license_note": "",
       "github": {
-        "nameWithOwner": "artnitolog/awesome-agent-learning",
-        "url": "https://github.com/artnitolog/awesome-agent-learning",
-        "description": "Guides, courses & reading lists for learning to build autonomous LLM agents",
-        "stargazerCount": 165,
-        "forkCount": 43,
+        "nameWithOwner": "microsoft/ai-agents-for-beginners",
+        "url": "https://github.com/microsoft/ai-agents-for-beginners",
+        "description": "18 Lessons to Get Started Building AI Agents",
+        "stargazerCount": 83790,
+        "forkCount": 27423,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2025-06-15T19:17:06Z",
-        "updatedAt": "2026-12-12T18:15:14Z",
-        "primaryLanguage": null,
+        "pushedAt": "2026-12-19T16:54:45Z",
+        "updatedAt": "2026-12-21T21:18:37Z",
+        "primaryLanguage": {
+          "name": "Jupyter Notebook"
+        },
         "licenseInfo": {
-          "spdxId": "CC0-1.0",
-          "name": "Creative Commons Zero v1.0 Universal"
+          "spdxId": "MIT",
+          "name": "MIT License"
         },
         "latestRelease": null
       }
@@ -339,7 +319,7 @@
         "url": "https://github.com/f/prompts.chat",
         "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
         "stargazerCount": 180485,
-        "forkCount": 22889,
+        "forkCount": 22890,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-21T07:07:22Z",
@@ -398,7 +378,7 @@
         "url": "https://github.com/Fission-AI/OpenSpec",
         "description": "Spec-driven development (SDD) for AI coding assistants.",
         "stargazerCount": 77542,
-        "forkCount": 5312,
+        "forkCount": 5313,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-21T18:36:01Z",
@@ -597,20 +577,20 @@
       "no": 20,
       "category_no": 2,
       "category_name": "プロンプト・仕様駆動開発（SDD）・ルール集",
-      "listed_repo": "gsd-build/get-shit-done",
-      "canonical_repo": "gsd-build/get-shit-done",
+      "listed_repo": "open-gsd/gsd-core",
+      "canonical_repo": "open-gsd/gsd-core",
       "renamed": false,
       "license_note": "",
       "github": {
-        "nameWithOwner": "gsd-build/get-shit-done",
-        "url": "https://github.com/gsd-build/get-shit-done",
-        "description": "A light-weight and powerful meta-prompting, context engineering and spec-driven development system for Claude Code by TÂCHES.",
-        "stargazerCount": 64020,
-        "forkCount": 5445,
-        "isArchived": true,
-        "archivedAt": "2026-06-26T19:40:27Z",
-        "pushedAt": "2026-05-31T17:46:54Z",
-        "updatedAt": "2026-12-21T20:50:56Z",
+        "nameWithOwner": "open-gsd/gsd-core",
+        "url": "https://github.com/open-gsd/gsd-core",
+        "description": "Git. Ship. Done - Core",
+        "stargazerCount": 12470,
+        "forkCount": 913,
+        "isArchived": false,
+        "archivedAt": null,
+        "pushedAt": "2026-12-21T07:23:25Z",
+        "updatedAt": "2026-12-21T20:40:11Z",
         "primaryLanguage": {
           "name": "JavaScript"
         },
@@ -619,8 +599,8 @@
           "name": "MIT License"
         },
         "latestRelease": {
-          "tagName": "v1.42.3",
-          "publishedAt": "2026-05-16T04:36:09Z"
+          "tagName": "v1.25.0",
+          "publishedAt": "2026-12-12T15:03:03Z"
         }
       }
     },
@@ -733,7 +713,7 @@
         "forkCount": 12923,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T19:02:11Z",
+        "pushedAt": "2026-12-21T21:15:12Z",
         "updatedAt": "2026-12-21T20:35:25Z",
         "primaryLanguage": {
           "name": "TypeScript"
@@ -761,7 +741,7 @@
         "url": "https://github.com/google-gemini/gemini-cli",
         "description": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
         "stargazerCount": 110163,
-        "forkCount": 15201,
+        "forkCount": 15200,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-21T20:12:43Z",
@@ -795,7 +775,7 @@
         "forkCount": 22093,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T20:46:51Z",
+        "pushedAt": "2026-12-21T21:22:37Z",
         "updatedAt": "2026-12-21T21:09:08Z",
         "primaryLanguage": {
           "name": "Rust"
@@ -826,7 +806,7 @@
         "forkCount": 32366,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T21:13:40Z",
+        "pushedAt": "2026-12-21T21:22:00Z",
         "updatedAt": "2026-12-21T21:14:05Z",
         "primaryLanguage": {
           "name": "Rust"
@@ -845,30 +825,30 @@
       "no": 28,
       "category_no": 3,
       "category_name": "AIコーディングエージェント・CLI・補完サーバー",
-      "listed_repo": "TabbyML/tabby",
-      "canonical_repo": "TabbyML/tabby",
+      "listed_repo": "voideditor/void",
+      "canonical_repo": "voideditor/void",
       "renamed": false,
-      "license_note": "Apache-2.0 + ee/配下別ライセンス",
+      "license_note": "",
       "github": {
-        "nameWithOwner": "TabbyML/tabby",
-        "url": "https://github.com/TabbyML/tabby",
-        "description": "Self-hosted AI coding assistant",
-        "stargazerCount": 33920,
-        "forkCount": 1803,
-        "isArchived": true,
-        "archivedAt": "2026-12-09T16:15:22Z",
-        "pushedAt": "2026-06-30T20:38:02Z",
-        "updatedAt": "2026-12-21T20:19:13Z",
+        "nameWithOwner": "voideditor/void",
+        "url": "https://github.com/voideditor/void",
+        "description": null,
+        "stargazerCount": 28676,
+        "forkCount": 2662,
+        "isArchived": false,
+        "archivedAt": null,
+        "pushedAt": "2026-12-21T21:14:50Z",
+        "updatedAt": "2026-12-21T19:04:32Z",
         "primaryLanguage": {
-          "name": "Rust"
+          "name": "JavaScript"
         },
         "licenseInfo": {
-          "spdxId": "NOASSERTION",
-          "name": "Other"
+          "spdxId": "MIT",
+          "name": "MIT License"
         },
         "latestRelease": {
-          "tagName": "v0.32.0",
-          "publishedAt": "2026-01-25T17:07:44Z"
+          "tagName": "v0.2.50",
+          "publishedAt": "2026-12-20T12:58:59Z"
         }
       }
     },
@@ -919,7 +899,7 @@
         "forkCount": 83250,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T21:13:41Z",
+        "pushedAt": "2026-12-21T21:22:37Z",
         "updatedAt": "2026-12-21T20:14:29Z",
         "primaryLanguage": {
           "name": "TypeScript"
@@ -946,12 +926,12 @@
         "nameWithOwner": "anthropics/skills",
         "url": "https://github.com/anthropics/skills",
         "description": "Public repository for Agent Skills",
-        "stargazerCount": 210540,
-        "forkCount": 24586,
+        "stargazerCount": 210541,
+        "forkCount": 24587,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-17T21:38:31Z",
-        "updatedAt": "2026-12-21T21:12:59Z",
+        "updatedAt": "2026-12-21T21:20:04Z",
         "primaryLanguage": {
           "name": "Python"
         },
@@ -971,12 +951,12 @@
         "nameWithOwner": "obra/superpowers",
         "url": "https://github.com/obra/superpowers",
         "description": "An agentic skills framework & software development methodology that works.",
-        "stargazerCount": 341787,
-        "forkCount": 30287,
+        "stargazerCount": 341794,
+        "forkCount": 30289,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-18T17:52:18Z",
-        "updatedAt": "2026-12-21T21:12:47Z",
+        "updatedAt": "2026-12-21T21:21:42Z",
         "primaryLanguage": {
           "name": "Shell"
         },
@@ -1002,12 +982,12 @@
         "nameWithOwner": "thedotmack/claude-mem",
         "url": "https://github.com/thedotmack/claude-mem",
         "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
-        "stargazerCount": 123718,
+        "stargazerCount": 123719,
         "forkCount": 10904,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T20:14:21Z",
-        "updatedAt": "2026-12-21T21:13:11Z",
+        "pushedAt": "2026-12-21T21:17:03Z",
+        "updatedAt": "2026-12-21T21:15:11Z",
         "primaryLanguage": {
           "name": "TypeScript"
         },
@@ -1288,10 +1268,10 @@
         "url": "https://github.com/upstash/context7",
         "description": "Context7 Platform -- Up-to-date docs for AI agents",
         "stargazerCount": 66780,
-        "forkCount": 3425,
+        "forkCount": 3426,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T21:07:49Z",
+        "pushedAt": "2026-12-21T21:20:48Z",
         "updatedAt": "2026-12-21T21:07:45Z",
         "primaryLanguage": {
           "name": "TypeScript"
@@ -1497,12 +1477,12 @@
         "nameWithOwner": "microsoft/markitdown",
         "url": "https://github.com/microsoft/markitdown",
         "description": "Python tool for converting files and office documents to Markdown.",
-        "stargazerCount": 203346,
+        "stargazerCount": 203348,
         "forkCount": 15631,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-14T08:12:46Z",
-        "updatedAt": "2026-12-21T21:03:28Z",
+        "updatedAt": "2026-12-21T21:22:21Z",
         "primaryLanguage": {
           "name": "Python"
         },
@@ -1590,12 +1570,12 @@
         "nameWithOwner": "firecrawl/firecrawl",
         "url": "https://github.com/firecrawl/firecrawl",
         "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
-        "stargazerCount": 222702,
+        "stargazerCount": 222704,
         "forkCount": 11615,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-21T20:24:53Z",
-        "updatedAt": "2026-12-21T21:12:40Z",
+        "updatedAt": "2026-12-21T21:17:54Z",
         "primaryLanguage": {
           "name": "TypeScript"
         },
@@ -1656,7 +1636,7 @@
         "forkCount": 25358,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T20:50:08Z",
+        "pushedAt": "2026-12-21T21:17:27Z",
         "updatedAt": "2026-12-21T20:15:30Z",
         "primaryLanguage": {
           "name": "Python"
@@ -1715,7 +1695,7 @@
         "url": "https://github.com/crewAIInc/crewAI",
         "description": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.",
         "stargazerCount": 62105,
-        "forkCount": 9606,
+        "forkCount": 9607,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-21T20:49:00Z",
@@ -1746,7 +1726,7 @@
         "url": "https://github.com/microsoft/agent-framework",
         "description": "A framework for building, orchestrating and deploying AI agents and multi-agent workflows with support for Python and .NET.",
         "stargazerCount": 447,
-        "forkCount": 2715,
+        "forkCount": 2716,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-21T19:45:18Z",
@@ -1780,7 +1760,7 @@
         "forkCount": 5297,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T21:11:57Z",
+        "pushedAt": "2026-12-21T21:21:47Z",
         "updatedAt": "2026-12-21T20:06:15Z",
         "primaryLanguage": {
           "name": "Python"
@@ -1842,7 +1822,7 @@
         "forkCount": 3546,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T21:14:10Z",
+        "pushedAt": "2026-12-21T21:20:02Z",
         "updatedAt": "2026-12-21T20:29:36Z",
         "primaryLanguage": {
           "name": "Python"
@@ -1873,7 +1853,7 @@
         "forkCount": 3255,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T21:11:32Z",
+        "pushedAt": "2026-12-21T21:19:24Z",
         "updatedAt": "2026-12-21T20:53:49Z",
         "primaryLanguage": {
           "name": "TypeScript"
@@ -1966,7 +1946,7 @@
         "forkCount": 3629,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T18:36:44Z",
+        "pushedAt": "2026-12-21T21:20:59Z",
         "updatedAt": "2026-12-21T19:03:06Z",
         "primaryLanguage": {
           "name": "Python"
@@ -1993,12 +1973,12 @@
         "nameWithOwner": "ollama/ollama",
         "url": "https://github.com/ollama/ollama",
         "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
-        "stargazerCount": 190964,
+        "stargazerCount": 190966,
         "forkCount": 19780,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T21:11:51Z",
-        "updatedAt": "2026-12-21T20:54:13Z",
+        "pushedAt": "2026-12-21T21:20:36Z",
+        "updatedAt": "2026-12-21T21:18:55Z",
         "primaryLanguage": {
           "name": "Go"
         },
@@ -2024,12 +2004,12 @@
         "nameWithOwner": "open-webui/open-webui",
         "url": "https://github.com/open-webui/open-webui",
         "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
-        "stargazerCount": 161667,
+        "stargazerCount": 161668,
         "forkCount": 23452,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-21T19:00:52Z",
-        "updatedAt": "2026-12-21T21:14:00Z",
+        "updatedAt": "2026-12-21T21:18:15Z",
         "primaryLanguage": {
           "name": "Svelte"
         },
@@ -2056,7 +2036,7 @@
         "url": "https://github.com/ggml-org/llama.cpp",
         "description": "LLM inference in C/C++",
         "stargazerCount": 140109,
-        "forkCount": 27568,
+        "forkCount": 27569,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-21T20:59:10Z",
@@ -2109,56 +2089,62 @@
       "no": 70,
       "category_no": 8,
       "category_name": "ローカルLLM・推論基盤・チャットUI",
-      "listed_repo": "pinkpanther7929/local-llm-starter",
-      "canonical_repo": "pinkpanther7929/local-llm-starter",
+      "listed_repo": "Mintplex-Labs/anything-llm",
+      "canonical_repo": "Mintplex-Labs/anything-llm",
       "renamed": false,
       "license_note": "",
       "github": {
-        "nameWithOwner": "pinkpanther7929/local-llm-starter",
-        "url": "https://github.com/pinkpanther7929/local-llm-starter",
-        "description": "Local LLM starter kit with Open WebUI, web search, OpenAI-compatible APIs, and vLLM/Ollama backends.",
-        "stargazerCount": 0,
-        "forkCount": 0,
+        "nameWithOwner": "Mintplex-Labs/anything-llm",
+        "url": "https://github.com/Mintplex-Labs/anything-llm",
+        "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience ",
+        "stargazerCount": 69474,
+        "forkCount": 7903,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-16T01:58:58Z",
-        "updatedAt": "2026-11-11T01:53:58Z",
+        "pushedAt": "2026-12-21T20:43:49Z",
+        "updatedAt": "2026-12-21T19:53:09Z",
         "primaryLanguage": {
-          "name": "Python"
+          "name": "JavaScript"
         },
         "licenseInfo": {
           "spdxId": "MIT",
           "name": "MIT License"
         },
-        "latestRelease": null
+        "latestRelease": {
+          "tagName": "v1.21.0",
+          "publishedAt": "2026-12-11T01:11:55Z"
+        }
       }
     },
     {
       "no": 71,
       "category_no": 8,
       "category_name": "ローカルLLM・推論基盤・チャットUI",
-      "listed_repo": "Akshay-Dongare/Ollama-Local-LLM",
-      "canonical_repo": "Akshay-Dongare/Ollama-Local-LLM",
+      "listed_repo": "unslothai/unsloth",
+      "canonical_repo": "unslothai/unsloth",
       "renamed": false,
       "license_note": "",
       "github": {
-        "nameWithOwner": "Akshay-Dongare/Ollama-Local-LLM",
-        "url": "https://github.com/Akshay-Dongare/Ollama-Local-LLM",
-        "description": "Getting started with Ollama and self hosting Large Language Models for local AI solutions",
-        "stargazerCount": 2,
-        "forkCount": 0,
+        "nameWithOwner": "unslothai/unsloth",
+        "url": "https://github.com/unslothai/unsloth",
+        "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+        "stargazerCount": 84886,
+        "forkCount": 7952,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2024-02-29T06:33:16Z",
-        "updatedAt": "2026-05-12T05:16:00Z",
+        "pushedAt": "2026-12-21T21:06:57Z",
+        "updatedAt": "2026-12-21T21:07:32Z",
         "primaryLanguage": {
-          "name": "Jupyter Notebook"
+          "name": "Python"
         },
         "licenseInfo": {
-          "spdxId": "GPL-3.0",
-          "name": "GNU General Public License v3.0"
+          "spdxId": "Apache-2.0",
+          "name": "Apache License 2.0"
         },
-        "latestRelease": null
+        "latestRelease": {
+          "tagName": "v0.1.940-beta",
+          "publishedAt": "2026-12-21T13:07:47Z"
+        }
       }
     },
     {
@@ -2266,12 +2252,12 @@
         "nameWithOwner": "chroma-core/chroma",
         "url": "https://github.com/chroma-core/chroma",
         "description": "Search infrastructure for AI",
-        "stargazerCount": 29927,
+        "stargazerCount": 29928,
         "forkCount": 2684,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-18T21:07:57Z",
-        "updatedAt": "2026-12-21T19:06:52Z",
+        "updatedAt": "2026-12-21T21:20:51Z",
         "primaryLanguage": {
           "name": "Rust"
         },
@@ -2390,12 +2376,12 @@
         "nameWithOwner": "langgenius/dify",
         "url": "https://github.com/langgenius/dify",
         "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
-        "stargazerCount": 163474,
+        "stargazerCount": 163475,
         "forkCount": 25919,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-21T20:28:53Z",
-        "updatedAt": "2026-12-21T20:21:10Z",
+        "updatedAt": "2026-12-21T21:20:10Z",
         "primaryLanguage": {
           "name": "Python"
         },
@@ -2422,7 +2408,7 @@
         "url": "https://github.com/n8n-io/n8n",
         "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
         "stargazerCount": 214873,
-        "forkCount": 61915,
+        "forkCount": 61914,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-21T21:08:12Z",
@@ -2444,30 +2430,30 @@
       "no": 81,
       "category_no": 10,
       "category_name": "ノーコード／ローコード自動化・AI UI生成",
-      "listed_repo": "FlowiseAI/Flowise",
-      "canonical_repo": "FlowiseAI/Flowise",
+      "listed_repo": "simstudioai/sim",
+      "canonical_repo": "simstudioai/sim",
       "renamed": false,
-      "license_note": "Apache-2.0 + 一部商用ライセンス混在",
+      "license_note": "",
       "github": {
-        "nameWithOwner": "FlowiseAI/Flowise",
-        "url": "https://github.com/FlowiseAI/Flowise",
-        "description": "Build AI Agents, Visually",
-        "stargazerCount": 55625,
-        "forkCount": 25067,
-        "isArchived": true,
-        "archivedAt": "2026-08-13T12:38:33Z",
-        "pushedAt": "2026-08-13T12:38:19Z",
-        "updatedAt": "2026-12-21T20:51:14Z",
+        "nameWithOwner": "simstudioai/sim",
+        "url": "https://github.com/simstudioai/sim",
+        "description": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability.",
+        "stargazerCount": 30339,
+        "forkCount": 3963,
+        "isArchived": false,
+        "archivedAt": null,
+        "pushedAt": "2026-12-21T21:22:38Z",
+        "updatedAt": "2026-12-21T13:44:51Z",
         "primaryLanguage": {
           "name": "TypeScript"
         },
         "licenseInfo": {
-          "spdxId": "NOASSERTION",
-          "name": "Other"
+          "spdxId": "Apache-2.0",
+          "name": "Apache License 2.0"
         },
         "latestRelease": {
-          "tagName": "flowise@3.1.4",
-          "publishedAt": "2026-07-29T15:51:25Z"
+          "tagName": "v0.9.87",
+          "publishedAt": "2026-12-21T07:01:01Z"
         }
       }
     },
@@ -2608,7 +2594,7 @@
         "forkCount": 4512,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T21:14:15Z",
+        "pushedAt": "2026-12-21T21:21:57Z",
         "updatedAt": "2026-12-21T20:02:52Z",
         "primaryLanguage": {
           "name": "TypeScript"
@@ -2698,10 +2684,10 @@
         "url": "https://github.com/BerriAI/litellm",
         "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
         "stargazerCount": 65464,
-        "forkCount": 14269,
+        "forkCount": 14270,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T21:13:37Z",
+        "pushedAt": "2026-12-21T21:22:25Z",
         "updatedAt": "2026-12-21T19:41:58Z",
         "primaryLanguage": {
           "name": "Python"
@@ -2720,25 +2706,31 @@
       "no": 90,
       "category_no": 11,
       "category_name": "評価・観測（LLMOps／AgentOps）・ゲートウェイ",
-      "listed_repo": "dyronrh/awesome-agentops-landscape",
-      "canonical_repo": "dyronrh/awesome-agentops-landscape",
+      "listed_repo": "Portkey-AI/gateway",
+      "canonical_repo": "Portkey-AI/gateway",
       "renamed": false,
-      "license_note": "ルートLICENSE未配置",
+      "license_note": "",
       "github": {
-        "nameWithOwner": "dyronrh/awesome-agentops-landscape",
-        "url": "https://github.com/dyronrh/awesome-agentops-landscape",
-        "description": "A curated list of the best AgentOps tools for 2026 — observability, tracing, evaluation, cost monitoring, and guardrails for LLM agents. Covering open-source and SaaS tools with feature benchmarks and architecture guidance.",
-        "stargazerCount": 25,
-        "forkCount": 46,
+        "nameWithOwner": "Portkey-AI/gateway",
+        "url": "https://github.com/Portkey-AI/gateway",
+        "description": "A blazing fast AI Gateway with integrated guardrails. Route to 1,600+ LLMs, 50+ AI Guardrails with 1 fast & friendly API.",
+        "stargazerCount": 13539,
+        "forkCount": 1449,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T14:14:31Z",
-        "updatedAt": "2026-12-12T06:16:15Z",
+        "pushedAt": "2026-11-20T03:19:48Z",
+        "updatedAt": "2026-12-21T20:26:48Z",
         "primaryLanguage": {
-          "name": "Python"
+          "name": "TypeScript"
         },
-        "licenseInfo": null,
-        "latestRelease": null
+        "licenseInfo": {
+          "spdxId": "MIT",
+          "name": "MIT License"
+        },
+        "latestRelease": {
+          "tagName": "v1.15.2",
+          "publishedAt": "2026-01-12T08:46:07Z"
+        }
       }
     },
     {
@@ -2773,26 +2765,24 @@
       "no": 92,
       "category_no": 12,
       "category_name": "最新トレンドを追うための「Awesome」ディレクトリ",
-      "listed_repo": "tiennm99/awesome-ai-dev-tools",
-      "canonical_repo": "tiennm99/awesome-ai-dev-tools",
+      "listed_repo": "jamesmurdza/awesome-ai-devtools",
+      "canonical_repo": "jamesmurdza/awesome-ai-devtools",
       "renamed": false,
       "license_note": "",
       "github": {
-        "nameWithOwner": "tiennm99/awesome-ai-dev-tools",
-        "url": "https://github.com/tiennm99/awesome-ai-dev-tools",
-        "description": "Top 100 open-source AI coding agents and developer tools, ranked by GitHub stars and refreshed daily, with a star-history dashboard",
-        "stargazerCount": 11,
-        "forkCount": 5,
+        "nameWithOwner": "jamesmurdza/awesome-ai-devtools",
+        "url": "https://github.com/jamesmurdza/awesome-ai-devtools",
+        "description": "Curated list of AI-powered developer tools.",
+        "stargazerCount": 4009,
+        "forkCount": 1568,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T04:35:57Z",
-        "updatedAt": "2026-12-13T12:15:30Z",
-        "primaryLanguage": {
-          "name": "Go"
-        },
+        "pushedAt": "2026-12-21T18:19:11Z",
+        "updatedAt": "2026-12-21T17:22:42Z",
+        "primaryLanguage": null,
         "licenseInfo": {
-          "spdxId": "Apache-2.0",
-          "name": "Apache License 2.0"
+          "spdxId": "CC0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal"
         },
         "latestRelease": null
       }
@@ -2852,24 +2842,26 @@
       "no": 95,
       "category_no": 12,
       "category_name": "最新トレンドを追うための「Awesome」ディレクトリ",
-      "listed_repo": "aleksuix/awesome-opensource-ai",
-      "canonical_repo": "aleksUIX/awesome-opensource-ai",
+      "listed_repo": "Arindam200/awesome-ai-apps",
+      "canonical_repo": "Arindam200/awesome-ai-apps",
       "renamed": false,
       "license_note": "",
       "github": {
-        "nameWithOwner": "aleksUIX/awesome-opensource-ai",
-        "url": "https://github.com/aleksUIX/awesome-opensource-ai",
-        "description": "A curated list of the best open source AI: LLMs (DeepSeek, Llama, Qwen, GLM, Gemma), agent frameworks, agent memory, RAG, vector databases, and local inference tools.",
-        "stargazerCount": 6,
-        "forkCount": 2,
+        "nameWithOwner": "Arindam200/awesome-ai-apps",
+        "url": "https://github.com/Arindam200/awesome-ai-apps",
+        "description": "A collection of projects showcasing RAG, agents, workflows, and other AI use cases",
+        "stargazerCount": 17336,
+        "forkCount": 1976,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-07-04T13:10:57Z",
-        "updatedAt": "2026-12-15T01:21:15Z",
-        "primaryLanguage": null,
+        "pushedAt": "2026-12-21T13:13:47Z",
+        "updatedAt": "2026-12-21T18:36:38Z",
+        "primaryLanguage": {
+          "name": "Python"
+        },
         "licenseInfo": {
-          "spdxId": "CC0-1.0",
-          "name": "Creative Commons Zero v1.0 Universal"
+          "spdxId": "MIT",
+          "name": "MIT License"
         },
         "latestRelease": null
       }
@@ -2964,26 +2956,26 @@
       "no": 99,
       "category_no": 12,
       "category_name": "最新トレンドを追うための「Awesome」ディレクトリ",
-      "listed_repo": "irresi/awesome-agentic-knowledge-base",
-      "canonical_repo": "irresi/awesome-agentic-knowledge-base",
+      "listed_repo": "ashishpatel26/500-AI-Agents-Projects",
+      "canonical_repo": "ashishpatel26/500-AI-Agents-Projects",
       "renamed": false,
-      "license_note": "MIT（LICENSE本文確認済）",
+      "license_note": "",
       "github": {
-        "nameWithOwner": "irresi/awesome-agentic-knowledge-base",
-        "url": "https://github.com/irresi/awesome-agentic-knowledge-base",
-        "description": "Empirical map of 46 trending AI agent repos: storage, memory, MCP, retrieval — what they actually use, ranked by adoption",
-        "stargazerCount": 8,
-        "forkCount": 3,
+        "nameWithOwner": "ashishpatel26/500-AI-Agents-Projects",
+        "url": "https://github.com/ashishpatel26/500-AI-Agents-Projects",
+        "description": "The 500 AI Agents Projects is a curated collection of AI agent use cases across various industries. It showcases practical applications and provides links to open-source projects for implementation, illustrating how AI agents are transforming sectors such as healthcare, finance, education, retail, and more.",
+        "stargazerCount": 41422,
+        "forkCount": 7413,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-05-14T16:21:39Z",
-        "updatedAt": "2026-10-14T18:29:20Z",
+        "pushedAt": "2026-11-24T10:35:47Z",
+        "updatedAt": "2026-12-21T21:18:33Z",
         "primaryLanguage": {
-          "name": "Shell"
+          "name": "Python"
         },
         "licenseInfo": {
-          "spdxId": "NOASSERTION",
-          "name": "Other"
+          "spdxId": "MIT",
+          "name": "MIT License"
         },
         "latestRelease": null
       }
@@ -2992,23 +2984,21 @@
       "no": 100,
       "category_no": 12,
       "category_name": "最新トレンドを追うための「Awesome」ディレクトリ",
-      "listed_repo": "EdisonTKPcom/Awesome-Craft-Spark",
-      "canonical_repo": "EdisonTKPcom/Awesome-Craft-Spark",
+      "listed_repo": "steven2358/awesome-generative-ai",
+      "canonical_repo": "steven2358/awesome-generative-ai",
       "renamed": false,
       "license_note": "",
       "github": {
-        "nameWithOwner": "EdisonTKPcom/Awesome-Craft-Spark",
-        "url": "https://github.com/EdisonTKPcom/Awesome-Craft-Spark",
-        "description": "A curated list of open-source natural-language prompt-to-app builders in the spirit of the retired GitHub Spark, including local and in-browser builders, self-hosted builder platforms, artifact and UI generators, archived legacy generators, and the sandboxes and runtimes they run on.",
-        "stargazerCount": 0,
-        "forkCount": 0,
+        "nameWithOwner": "steven2358/awesome-generative-ai",
+        "url": "https://github.com/steven2358/awesome-generative-ai",
+        "description": "A curated list of modern Generative Artificial Intelligence projects and services",
+        "stargazerCount": 12909,
+        "forkCount": 2915,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-11-30T01:41:22Z",
-        "updatedAt": "2026-11-28T04:54:29Z",
-        "primaryLanguage": {
-          "name": "Python"
-        },
+        "pushedAt": "2026-12-19T22:58:24Z",
+        "updatedAt": "2026-12-21T18:24:32Z",
+        "primaryLanguage": null,
         "licenseInfo": {
           "spdxId": "CC0-1.0",
           "name": "Creative Commons Zero v1.0 Universal"
@@ -3084,7 +3074,7 @@
         "url": "https://github.com/RooCodeInc/Roo-Code",
         "description": "Roo Code gives you a whole dev team of AI agents in your code editor.",
         "stargazerCount": 24221,
-        "forkCount": 3448,
+        "forkCount": 3447,
         "isArchived": true,
         "archivedAt": "2026-05-15T18:41:13Z",
         "pushedAt": "2026-05-15T18:08:47Z",
@@ -3115,7 +3105,7 @@
         "forkCount": 2662,
         "isArchived": false,
         "archivedAt": null,
-        "pushedAt": "2026-12-21T21:09:53Z",
+        "pushedAt": "2026-12-21T21:14:50Z",
         "updatedAt": "2026-12-21T19:04:32Z",
         "primaryLanguage": {
           "name": "JavaScript"
@@ -3215,7 +3205,7 @@
         "url": "https://github.com/openai/plugins",
         "description": "OpenAI Plugins",
         "stargazerCount": 12607,
-        "forkCount": 1475,
+        "forkCount": 1476,
         "isArchived": false,
         "archivedAt": null,
         "pushedAt": "2026-12-21T20:43:42Z",
@@ -3228,20 +3218,20 @@
       }
     },
     {
-      "label": "GSD Core",
-      "listed_repo": "open-gsd/gsd-core",
-      "status_kind": "successor",
-      "successor": "",
+      "label": "GSD (old)",
+      "listed_repo": "gsd-build/get-shit-done",
+      "status_kind": "archived_deprecated",
+      "successor": "open-gsd/gsd-core",
       "github": {
-        "nameWithOwner": "open-gsd/gsd-core",
-        "url": "https://github.com/open-gsd/gsd-core",
-        "description": "Git. Ship. Done - Core",
-        "stargazerCount": 12470,
-        "forkCount": 913,
-        "isArchived": false,
-        "archivedAt": null,
-        "pushedAt": "2026-12-21T07:23:25Z",
-        "updatedAt": "2026-12-21T20:40:11Z",
+        "nameWithOwner": "gsd-build/get-shit-done",
+        "url": "https://github.com/gsd-build/get-shit-done",
+        "description": "A light-weight and powerful meta-prompting, context engineering and spec-driven development system for Claude Code by TÂCHES.",
+        "stargazerCount": 64020,
+        "forkCount": 5445,
+        "isArchived": true,
+        "archivedAt": "2026-06-26T19:40:27Z",
+        "pushedAt": "2026-05-31T17:46:54Z",
+        "updatedAt": "2026-12-21T20:50:56Z",
         "primaryLanguage": {
           "name": "JavaScript"
         },
@@ -3250,8 +3240,64 @@
           "name": "MIT License"
         },
         "latestRelease": {
-          "tagName": "v1.25.0",
-          "publishedAt": "2026-12-12T15:03:03Z"
+          "tagName": "v1.42.3",
+          "publishedAt": "2026-05-16T04:36:09Z"
+        }
+      }
+    },
+    {
+      "label": "Tabby",
+      "listed_repo": "TabbyML/tabby",
+      "status_kind": "archived_deprecated",
+      "successor": "voideditor/void",
+      "github": {
+        "nameWithOwner": "TabbyML/tabby",
+        "url": "https://github.com/TabbyML/tabby",
+        "description": "Self-hosted AI coding assistant",
+        "stargazerCount": 33920,
+        "forkCount": 1803,
+        "isArchived": true,
+        "archivedAt": "2026-12-09T16:15:22Z",
+        "pushedAt": "2026-06-30T20:38:02Z",
+        "updatedAt": "2026-12-21T20:19:13Z",
+        "primaryLanguage": {
+          "name": "Rust"
+        },
+        "licenseInfo": {
+          "spdxId": "NOASSERTION",
+          "name": "Other"
+        },
+        "latestRelease": {
+          "tagName": "v0.32.0",
+          "publishedAt": "2026-01-25T17:07:44Z"
+        }
+      }
+    },
+    {
+      "label": "Flowise",
+      "listed_repo": "FlowiseAI/Flowise",
+      "status_kind": "archived_deprecated",
+      "successor": "simstudioai/sim",
+      "github": {
+        "nameWithOwner": "FlowiseAI/Flowise",
+        "url": "https://github.com/FlowiseAI/Flowise",
+        "description": "Build AI Agents, Visually",
+        "stargazerCount": 55625,
+        "forkCount": 25067,
+        "isArchived": true,
+        "archivedAt": "2026-08-13T12:38:33Z",
+        "pushedAt": "2026-08-13T12:38:19Z",
+        "updatedAt": "2026-12-21T20:51:14Z",
+        "primaryLanguage": {
+          "name": "TypeScript"
+        },
+        "licenseInfo": {
+          "spdxId": "NOASSERTION",
+          "name": "Other"
+        },
+        "latestRelease": {
+          "tagName": "flowise@3.1.4",
+          "publishedAt": "2026-07-29T15:51:25Z"
         }
       }
     }

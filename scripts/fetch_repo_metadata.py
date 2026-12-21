@@ -28,7 +28,9 @@ TRACKED_STATUS_REPOS = [
     ("Refact.ai", "smallcloudai/refact", "archived_deprecated", ""),
     ("openai/skills", "openai/skills", "readme_deprecated", "openai/plugins"),
     ("openai/plugins", "openai/plugins", "successor", ""),
-    ("GSD Core", "open-gsd/gsd-core", "successor", ""),
+    ("GSD (old)", "gsd-build/get-shit-done", "archived_deprecated", "open-gsd/gsd-core"),
+    ("Tabby", "TabbyML/tabby", "archived_deprecated", "voideditor/void"),
+    ("Flowise", "FlowiseAI/Flowise", "archived_deprecated", "simstudioai/sim"),
 ]
 
 # Verified manual notes for repositories where GitHub SPDX detection returns
@@ -45,16 +47,12 @@ CUSTOM_LICENSE_NOTES: dict[str, str] = {
     "mastra-ai/mastra": "Apache-2.0 + ee/配下別ライセンス",
     "langfuse/langfuse": "MIT + ee/・web/src/ee/等商用ライセンス",
     "BerriAI/litellm": "MIT + litellm/enterprise/商用ライセンス",
-    "TabbyML/tabby": "Apache-2.0 + ee/配下別ライセンス",
-    "FlowiseAI/Flowise": "Apache-2.0 + 一部商用ライセンス混在",
     "f/prompts.chat": "デュアルライセンス（コード部/コンテンツ部別規約）",
     "modelcontextprotocol/servers": "MIT→Apache-2.0移行中",
-    "irresi/awesome-agentic-knowledge-base": "MIT（LICENSE本文確認済）",
     "anthropics/skills": "ルートLICENSE未配置",
     "agno-agi/agno-skills": "ルートLICENSE未配置",
     "proflead/codex-skills-library": "ルートLICENSE未配置",
     "Prat011/awesome-llm-skills": "ルートLICENSE未配置",
-    "dyronrh/awesome-agentops-landscape": "ルートLICENSE未配置",
     "subinium/awesome-claude-code": "ルートLICENSE未配置",
 }
 
