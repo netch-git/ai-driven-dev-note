@@ -1,0 +1,101 @@
+no,category_no,category_name,repo,url,summary,snapshot_date
+1,1,基礎学習・入門ロードマップ・公式教材,microsoft/AI-For-Beginners,https://github.com/microsoft/AI-For-Beginners,Microsoft公開の12週間AIカリキュラム。シンボリックAIからニューラルネットワークまで体系的に学習可能。,2026-12
+2,1,基礎学習・入門ロードマップ・公式教材,microsoft/ML-For-Beginners,https://github.com/microsoft/ML-For-Beginners,Microsoft製の機械学習入門カリキュラム。AIの意思決定の基礎を網羅。,2026-12
+3,1,基礎学習・入門ロードマップ・公式教材,microsoft/generative-ai-for-beginners,https://github.com/microsoft/generative-ai-for-beginners,21レッスン構成の生成AIアプリ開発入門。Python・TypeScript中心（Lesson 17はPythonと.NET対応）。,2026-12
+4,1,基礎学習・入門ロードマップ・公式教材,dair-ai/Prompt-Engineering-Guide,https://github.com/dair-ai/Prompt-Engineering-Guide,Chain-of-Thought（CoT）やReActまで網羅するプロンプトエンジニアリングの体系的ガイド。,2026-12
+5,1,基礎学習・入門ロードマップ・公式教材,mlabonne/llm-course,https://github.com/mlabonne/llm-course,ファインチューニング、量子化、RAGデプロイまでを扱うLLM開発ロードマップ。,2026-12
+6,1,基礎学習・入門ロードマップ・公式教材,huggingface/agents-course,https://github.com/huggingface/agents-course,Hugging Face公式のエージェント開発コース。外部ツール呼び出しを含む実装手順を解説。,2026-12
+7,1,基礎学習・入門ロードマップ・公式教材,anthropics/claude-cookbooks,https://github.com/anthropics/claude-cookbooks,Claude向けの実装ノートブック集。分類、RAG、Vision、Sub-agents、自動評価、JSON出力等を収録。,2026-12
+8,1,基礎学習・入門ロードマップ・公式教材,openai/openai-cookbook,https://github.com/openai/openai-cookbook,OpenAI公式の実装レシピ集。Codex CLIによるコード刷新やAgents SDKとMCPの連携手順等を収録。,2026-12
+9,1,基礎学習・入門ロードマップ・公式教材,shubhamsaboo/awesome-llm-apps,https://github.com/shubhamsaboo/awesome-llm-apps,RAGやエージェントなど、実際に動作するLLMアプリケーションの実装コード集。,2026-12
+10,1,基礎学習・入門ロードマップ・公式教材,artnitolog/awesome-agent-learning,https://github.com/artnitolog/awesome-agent-learning,AIエージェントを学ぶためのガイド・コースを集約したキュレーションリポジトリ。,2026-12
+11,2,プロンプト・仕様駆動開発（SDD）・ルール集,f/awesome-chatgpt-prompts,https://github.com/f/awesome-chatgpt-prompts,ChatGPT等のLLM向けプロンプト例を集めた定番リポジトリ。,2026-12
+12,2,プロンプト・仕様駆動開発（SDD）・ルール集,github/spec-kit,https://github.com/github/spec-kit,GitHub公式の仕様駆動開発（Spec-Driven Development）向けツールキット。,2026-12
+13,2,プロンプト・仕様駆動開発（SDD）・ルール集,Fission-AI/OpenSpec,https://github.com/Fission-AI/OpenSpec,AIコーディングアシスタント向けの仕様駆動開発ツール。,2026-12
+14,2,プロンプト・仕様駆動開発（SDD）・ルール集,gemini-cli-extensions/conductor,https://github.com/gemini-cli-extensions/conductor,機能仕様の作成・計画・実装を支援するGemini CLI拡張機能。,2026-12
+15,2,プロンプト・仕様駆動開発（SDD）・ルール集,gotalab/cc-sdd,https://github.com/gotalab/cc-sdd,仕様駆動開発関連ツール（subinium/awesome-claude-code掲載）。,2026-12
+16,2,プロンプト・仕様駆動開発（SDD）・ルール集,PatrickJS/awesome-cursorrules,https://github.com/PatrickJS/awesome-cursorrules,Cursorのルールファイル（.mdc）と設定の定番キュレーションリスト。,2026-12
+17,2,プロンプト・仕様駆動開発（SDD）・ルール集,github/awesome-copilot,https://github.com/github/awesome-copilot,GitHub Copilot向けのカスタム指示、エージェント、スキル、設定集。,2026-12
+18,2,プロンプト・仕様駆動開発（SDD）・ルール集,google-labs-code/design.md,https://github.com/google-labs-code/design.md,エージェントによるUI構築向けに主要デザインシステムを参考にしたDESIGN.md集。,2026-12
+19,2,プロンプト・仕様駆動開発（SDD）・ルール集,shanraisshan/claude-code-best-practice,https://github.com/shanraisshan/claude-code-best-practice,ClaudeのMCP機能を開発ワークフローへ組み込む実践ノウハウ集。,2026-12
+20,2,プロンプト・仕様駆動開発（SDD）・ルール集,gsd-build/get-shit-done,https://github.com/gsd-build/get-shit-done,タスク分割・フレッシュコンテキスト実行・gitコミット自動化により品質低下を抑えるメタプロンプト基盤。Claude Code・Gemini CLI・Codex対応。,2026-12
+21,3,AIコーディングエージェント・CLI・補完サーバー,Aider-AI/aider,https://github.com/Aider-AI/aider,ターミナル型AIペアプログラミングツール。複数ファイル編集とGit自動コミットに対応し、100以上の言語を扱う。,2026-12
+22,3,AIコーディングエージェント・CLI・補完サーバー,cline/cline,https://github.com/cline/cline,IDE統合型AIコーディングエージェント。ローカルモデル利用にも対応し、設定からテレメトリ停止が可能。,2026-12
+23,3,AIコーディングエージェント・CLI・補完サーバー,block/goose,https://github.com/block/goose,ローカルモデルにも対応するデスクトップAIコーディングエージェント。,2026-12
+24,3,AIコーディングエージェント・CLI・補完サーバー,OpenHands/OpenHands,https://github.com/OpenHands/OpenHands,リポジトリ編集やコマンド実行を担うオープンソースのエージェントプラットフォーム（CLI対応）。,2026-12
+25,3,AIコーディングエージェント・CLI・補完サーバー,google-gemini/gemini-cli,https://github.com/google-gemini/gemini-cli,ターミナル上でGeminiを直接利用できるGoogle公式オープンソースAIエージェント。,2026-12
+26,3,AIコーディングエージェント・CLI・補完サーバー,openai/codex,https://github.com/openai/codex,OpenAIのコーディングエージェントCLI。共通規約の.agents/skillsに対応。,2026-12
+27,3,AIコーディングエージェント・CLI・補完サーバー,sst/opencode,https://github.com/sst/opencode,ターミナル上でローカル／APIモデルと連携できるオープンソースAIコーディングエージェント。,2026-12
+28,3,AIコーディングエージェント・CLI・補完サーバー,TabbyML/tabby,https://github.com/TabbyML/tabby,セルフホスト対応のコード補完サーバー。VS Code・IntelliJ・Vim/Neovim対応、Ollamaやllama.cppをバックエンド利用可。,2026-12
+29,3,AIコーディングエージェント・CLI・補完サーバー,oraios/serena,https://github.com/oraios/serena,言語サーバー（LSP）経由のシンボル操作でコード編集を行うコーディングエージェント／MCPサーバー。,2026-12
+30,3,AIコーディングエージェント・CLI・補完サーバー,openclaw/openclaw,https://github.com/openclaw/openclaw,ブラウザやシステム、50超の外部連携を操作するパーソナルAIエージェント。高権限のためDockerやサンドボックス環境での実行が推奨されている。,2026-12
+31,4,エージェントスキル・プラグイン・CLI連携,anthropics/skills,https://github.com/anthropics/skills,Anthropic公式のAgent Skillsパブリックリポジトリ。定型手順やドキュメント作成スキル等を配布。,2026-12
+32,4,エージェントスキル・プラグイン・CLI連携,obra/superpowers,https://github.com/obra/superpowers,ブレインストーミング→計画→TDD→実装→レビューの流れを自動化するClaude Codeプラグイン。,2026-12
+33,4,エージェントスキル・プラグイン・CLI連携,thedotmack/claude-mem,https://github.com/thedotmack/claude-mem,セッション内の重要文脈を圧縮してベクトルDBへ保存し、次回セッションに自動注入する記憶管理プラグイン。,2026-12
+34,4,エージェントスキル・プラグイン・CLI連携,nextlevelbuilder/ui-ux-pro-max-skill,https://github.com/nextlevelbuilder/ui-ux-pro-max-skill,バイブコーディング時に生成UIのデザイン品質を高めるClaude Codeスキル。,2026-12
+35,4,エージェントスキル・プラグイン・CLI連携,kepano/obsidian-skills,https://github.com/kepano/obsidian-skills,Obsidian CEO制作の、自身のナレッジベースをClaude Codeから参照・操作するスキル。,2026-12
+36,4,エージェントスキル・プラグイン・CLI連携,agno-agi/agno-skills,https://github.com/agno-agi/agno-skills,Claude Code向けにAgnoのAPI・120以上の内蔵ツール・40以上のモデルプロバイダ情報を提供する公式スキル。,2026-12
+37,4,エージェントスキル・プラグイン・CLI連携,proflead/codex-skills-library,https://github.com/proflead/codex-skills-library,デバッグ、リファクタリング、テスト、セキュリティ点検など再利用可能なCodexスキル集。,2026-12
+38,4,エージェントスキル・プラグイン・CLI連携,proflead/codex-agents-library,https://github.com/proflead/codex-agents-library,フロントエンド・バックエンド・テスト・DevOps等のカスタムCodexエージェント／サブエージェント集。,2026-12
+39,4,エージェントスキル・プラグイン・CLI連携,googleworkspace/cli,https://github.com/googleworkspace/cli,Gmail・Drive・Calendar・Sheets・Docs・Chatを操作できるGoogle公式CLI。92のAIエージェント用スキル同梱。,2026-12
+40,4,エージェントスキル・プラグイン・CLI連携,Prat011/awesome-llm-skills,https://github.com/Prat011/awesome-llm-skills,Claude Code、Codex、Gemini CLI等で使えるLLMスキルと手順のキュレーション集。,2026-12
+41,5,MCPサーバー・外部ツール連携,modelcontextprotocol/servers,https://github.com/modelcontextprotocol/servers,MCP公式リファレンス実装集（Everything、Fetch、Filesystem、Git、Memory、Sequential Thinking、Timeを収録）。,2026-12
+42,5,MCPサーバー・外部ツール連携,microsoft/playwright-mcp,https://github.com/microsoft/playwright-mcp,構造化アクセシビリティスナップショットでブラウザ操作を行うMicrosoft公式MCPサーバー。,2026-12
+43,5,MCPサーバー・外部ツール連携,upstash/context7,https://github.com/upstash/context7,ライブラリの最新ドキュメントとコード例をAIのコンテキストへ直接注入し、古いAPI生成を防ぐMCPサーバー＆CLI。,2026-12
+44,5,MCPサーバー・外部ツール連携,czlonkowski/n8n-mcp,https://github.com/czlonkowski/n8n-mcp,"自然言語からn8nワークフローを構築・操作できるMCPサーバー（1,396のn8nノード情報に対応）。",2026-12
+45,5,MCPサーバー・外部ツール連携,composiohq/composio,https://github.com/composiohq/composio,関数呼び出し経由でAIエージェントと外部サービスを接続するツール連携基盤。,2026-12
+46,5,MCPサーバー・外部ツール連携,punkpeye/awesome-mcp-servers,https://github.com/punkpeye/awesome-mcp-servers,各種MCPサーバーを横断的に探せる定番コレクション。,2026-12
+47,5,MCPサーバー・外部ツール連携,tolkonepiu/best-of-mcp-servers,https://github.com/tolkonepiu/best-of-mcp-servers,週次更新で37カテゴリ・690サーバーを整理したMCPランキングリスト。,2026-12
+48,6,コードベース理解・ドキュメント変換・Web取得,yamadashy/repomix,https://github.com/yamadashy/repomix,リポジトリ全体をLLMに渡し易い単一ファイルへパックするツール。,2026-12
+49,6,コードベース理解・ドキュメント変換・Web取得,abhigyanpatwari/GitNexus,https://github.com/abhigyanpatwari/GitNexus,コードベースの構造・依存関係をブラウザ上で知識グラフとして可視化するツール。,2026-12
+50,6,コードベース理解・ドキュメント変換・Web取得,microsoft/markitdown,https://github.com/microsoft/markitdown,各種ファイルやOffice文書をMarkdown形式に変換するMicrosoft製Pythonツール。,2026-12
+51,6,コードベース理解・ドキュメント変換・Web取得,docling-project/docling,https://github.com/docling-project/docling,PDF・DOCX・PPTX・XLSX・HTML・音声等をOCR・表解析付きでMarkdown/JSON変換するツール（MIT、MCPサーバー対応）。,2026-12
+52,6,コードベース理解・ドキュメント変換・Web取得,unclecode/crawl4ai,https://github.com/unclecode/crawl4ai,WebサイトをLLMへそのまま渡せるクリーンなMarkdownへ変換するクローラー。,2026-12
+53,6,コードベース理解・ドキュメント変換・Web取得,firecrawl/firecrawl,https://github.com/firecrawl/firecrawl,Web検索・スクレイピング・ブラウザ操作・構造化データ抽出を提供する知識基盤（CLI・MCP・セルフホスト対応）。,2026-12
+54,6,コードベース理解・ドキュメント変換・Web取得,browser-use/browser-use,https://github.com/browser-use/browser-use,AIエージェントがWebサイトを操作・探索するためのブラウザインフラ。,2026-12
+55,7,AIエージェントフレームワーク,langchain-ai/langchain,https://github.com/langchain-ai/langchain,連携先が非常に多いLLMアプリ開発の定番ライブラリ。2026年11月時点で1.5系、Python 3.11以上必須。,2026-12
+56,7,AIエージェントフレームワーク,langchain-ai/langgraph,https://github.com/langchain-ai/langgraph,分岐・ループ・人の承認（interrupt）・チェックポイント再開に強いグラフ型制御基盤（2026年11月時点で1.2系）。,2026-12
+57,7,AIエージェントフレームワーク,crewAIInc/crewAI,https://github.com/crewAIInc/crewAI,Agent・Task・Crewの3要素で役割分担型マルチエージェントを手軽に組めるPythonフレームワーク。,2026-12
+58,7,AIエージェントフレームワーク,microsoft/agent-framework,https://github.com/microsoft/agent-framework,AutoGenとSemantic Kernelを統合したMicrosoftの後継基盤（Python・.NET対応、2026年4月1.0 GA、DevUI・OpenTelemetry同梱）。,2026-12
+59,7,AIエージェントフレームワーク,openai/openai-agents-python,https://github.com/openai/openai-agents-python,Handoffs・MCP・Guardrails・Tracing・音声リアルタイム実行を備えた軽量マルチエージェントSDK。,2026-12
+60,7,AIエージェントフレームワーク,google/adk-python,https://github.com/google/adk-python,コードファーストのPythonエージェント開発キット。内蔵Web開発UI（adk web）、評価、Docker/Cloud Runデプロイに対応。,2026-12
+61,7,AIエージェントフレームワーク,pydantic/pydantic-ai,https://github.com/pydantic/pydantic-ai,型安全でテストしやすい設計を重視するPythonエージェントフレームワーク（MIT）。,2026-12
+62,7,AIエージェントフレームワーク,mastra-ai/mastra,https://github.com/mastra-ai/mastra,TypeScriptでAIエージェント・ワークフローを構築するためのフレームワーク。,2026-12
+63,7,AIエージェントフレームワーク,huggingface/smolagents,https://github.com/huggingface/smolagents,最小限のコードでエージェントロジックを書けるHugging Face製の軽量フレームワーク。,2026-12
+64,7,AIエージェントフレームワーク,agno-agi/agno,https://github.com/agno-agi/agno,Python SDK・AgentOS・Super Agent・Control Planeを備えたプロアクティブエージェント基盤（Apache 2.0）。,2026-12
+65,7,AIエージェントフレームワーク,deepset-ai/haystack,https://github.com/deepset-ai/haystack,RAG・ルーティング・メモリを明示的に設計できるPythonオーケストレーション基盤（Apache-2.0、HayhooksでAPI/MCP公開可）。,2026-12
+66,8,ローカルLLM・推論基盤・チャットUI,ollama/ollama,https://github.com/ollama/ollama,DeepSeek・Qwen・Gemma等のオープンモデルをローカル実行できるGo製ランナー。OpenAI互換REST API提供、各種CLI連携対応。,2026-12
+67,8,ローカルLLM・推論基盤・チャットUI,open-webui/open-webui,https://github.com/open-webui/open-webui,Ollama等と組み合わせてブラウザからChatGPT風UI・RAG・ユーザー管理を利用できるWebアプリ（2026年11月時点v0.13.5）。,2026-12
+68,8,ローカルLLM・推論基盤・チャットUI,ggml-org/llama.cpp,https://github.com/ggml-org/llama.cpp,GGUF形式でCPU環境でも動作可能なC/C++製LLM・MLLM推論エンジン。OpenAI互換サーバー内蔵。,2026-12
+69,8,ローカルLLM・推論基盤・チャットUI,vllm-project/vllm,https://github.com/vllm-project/vllm,PagedAttention採用の高スループット推論エンジン（CUDA等GPU向け、OpenAI/Anthropic互換API対応）。,2026-12
+70,8,ローカルLLM・推論基盤・チャットUI,pinkpanther7929/local-llm-starter,https://github.com/pinkpanther7929/local-llm-starter,Open WebUI・Web検索・OpenAI互換API・vLLM/Ollamaバックエンドを組み合わせたスターターキット。,2026-12
+71,8,ローカルLLM・推論基盤・チャットUI,Akshay-Dongare/Ollama-Local-LLM,https://github.com/Akshay-Dongare/Ollama-Local-LLM,WindowsでのOllama導入手順からModelfileによるカスタムモデル作成まで扱う入門リポジトリ。,2026-12
+72,9,RAG・メモリ・ベクトルデータベース,run-llama/llama_index,https://github.com/run-llama/llama_index,300超の連携パッケージを持つドキュメント処理・RAG・エージェント向けデータフレームワーク。,2026-12
+73,9,RAG・メモリ・ベクトルデータベース,infiniflow/ragflow,https://github.com/infiniflow/ragflow,エージェントネイティブなデータベース／コンテキスト基盤へ拡張されたRAGエンジン。,2026-12
+74,9,RAG・メモリ・ベクトルデータベース,mem0ai/mem0,https://github.com/mem0ai/mem0,AIエージェント・アプリ向けに永続的な記憶層（Memory Layer）を提供する基盤。,2026-12
+75,9,RAG・メモリ・ベクトルデータベース,chroma-core/chroma,https://github.com/chroma-core/chroma,Python/JSから数行で検証できるApache-2.0のベクトルDB。ローカル永続化・サーバーモード・Cloudに対応。,2026-12
+76,9,RAG・メモリ・ベクトルデータベース,qdrant/qdrant,https://github.com/qdrant/qdrant,Rust製のベクトル検索エンジン（Apache-2.0）。Docker 1本でセルフホストでき、ハイブリッド検索やメタデータフィルタに対応。,2026-12
+77,9,RAG・メモリ・ベクトルデータベース,weaviate/weaviate,https://github.com/weaviate/weaviate,ベクトル検索とBM25キーワード検索を組み合わせられるGo製ベクトルDB（一部商用機能あり、BSD 3-Clause中心）。,2026-12
+78,9,RAG・メモリ・ベクトルデータベース,milvus-io/milvus,https://github.com/milvus-io/milvus,大規模・分散運用を前提としたクラウドネイティブ・ベクトルDB（Apache-2.0、2026年7月にMilvus 3.0公開）。,2026-12
+79,10,ノーコード／ローコード自動化・AI UI生成,langgenius/dify,https://github.com/langgenius/dify,AIワークフロー・RAG・エージェント・モデル管理・可観測性を一体化したビジュアル開発基盤。,2026-12
+80,10,ノーコード／ローコード自動化・AI UI生成,n8n-io/n8n,https://github.com/n8n-io/n8n,400以上の連携とLangChain統合AIノードを持つセルフホスト可能なワークフロー自動化基盤（Fair-code）。,2026-12
+81,10,ノーコード／ローコード自動化・AI UI生成,FlowiseAI/Flowise,https://github.com/FlowiseAI/Flowise,ドラッグ＆ドロップUIでLLMやエージェントフローを組めるTypeScript製ツール。,2026-12
+82,10,ノーコード／ローコード自動化・AI UI生成,langflow-ai/langflow,https://github.com/langflow-ai/langflow,ドラッグ＆ドロップでLLM・エージェントアプリを構築できるPython製UIツール（MIT）。,2026-12
+83,10,ノーコード／ローコード自動化・AI UI生成,stackblitz-labs/bolt.diy,https://github.com/stackblitz-labs/bolt.diy,プロンプトごとにLLM（Ollama含む）を選べるオープンソース版Bolt（MIT）。ブラウザ上でWebアプリを生成・編集可。,2026-12
+84,10,ノーコード／ローコード自動化・AI UI生成,abi/screenshot-to-code,https://github.com/abi/screenshot-to-code,スクショ・Figma・画面録画をHTML/Tailwind・React・Vue等のコードへ変換するツール。,2026-12
+85,10,ノーコード／ローコード自動化・AI UI生成,JCodesMore/ai-website-cloner-template,https://github.com/JCodesMore/ai-website-cloner-template,URL指定でChrome MCP検査・仕様書生成・並列ビルドを行いWebサイトを再現するテンプレート。,2026-12
+86,11,評価・観測（LLMOps／AgentOps）・ゲートウェイ,langfuse/langfuse,https://github.com/langfuse/langfuse,LLMアプリのトレース・観測・評価を行う定番オープンソース基盤。,2026-12
+87,11,評価・観測（LLMOps／AgentOps）・ゲートウェイ,promptfoo/promptfoo,https://github.com/promptfoo/promptfoo,プロンプトやAIエージェントの出力品質を検証する評価ツール。,2026-12
+88,11,評価・観測（LLMOps／AgentOps）・ゲートウェイ,confident-ai/deepeval,https://github.com/confident-ai/deepeval,CLIから導入できるLLM評価フレームワーク。Confident AI連携で本番トレース監視も可能。,2026-12
+89,11,評価・観測（LLMOps／AgentOps）・ゲートウェイ,BerriAI/litellm,https://github.com/BerriAI/litellm,複数のLLMプロバイダを統一的に呼び出すためのゲートウェイ／プロキシ基盤。,2026-12
+90,11,評価・観測（LLMOps／AgentOps）・ゲートウェイ,dyronrh/awesome-agentops-landscape,https://github.com/dyronrh/awesome-agentops-landscape,AgentOps・評価・観測・ゲートウェイ関連リポジトリのキュレーション集。,2026-12
+91,12,最新トレンドを追うための「Awesome」ディレクトリ,awesome-vibe-coding/awesome-vibe-coding,https://github.com/awesome-vibe-coding/awesome-vibe-coding,バイブコーディング向けのツール・リファレンスまとめ。,2026-12
+92,12,最新トレンドを追うための「Awesome」ディレクトリ,tiennm99/awesome-ai-dev-tools,https://github.com/tiennm99/awesome-ai-dev-tools,オープンソースAIコーディングエージェント・開発ツールのスター数日次ランキング＆ダッシュボード。,2026-12
+93,12,最新トレンドを追うための「Awesome」ディレクトリ,hesreallyhim/awesome-claude-code,https://github.com/hesreallyhim/awesome-claude-code,Claude Code向けのエージェント・スキル・コマンド・プラグイン・フック・ルールの包括的リスト。,2026-12
+94,12,最新トレンドを追うための「Awesome」ディレクトリ,subinium/awesome-claude-code,https://github.com/subinium/awesome-claude-code,"1,000スター以上のAIコーディング関連ツール・スキル・MCPサーバーを厳選したリスト。",2026-12
+95,12,最新トレンドを追うための「Awesome」ディレクトリ,aleksuix/awesome-opensource-ai,https://github.com/aleksuix/awesome-opensource-ai,LLM・エージェントフレームワーク・RAG・ベクトルDB等のOSS厳選リスト。,2026-12
+96,12,最新トレンドを追うための「Awesome」ディレクトリ,aloth/awesome-ai-agents,https://github.com/aloth/awesome-ai-agents,マルチエージェントやパーソナルAIエージェントを含むエコシステム一覧。,2026-12
+97,12,最新トレンドを追うための「Awesome」ディレクトリ,e2b-dev/awesome-ai-agents,https://github.com/e2b-dev/awesome-ai-agents,自律型AIエージェントおよびフレームワークのキュレーションリスト。,2026-12
+98,12,最新トレンドを追うための「Awesome」ディレクトリ,hannibal046/awesome-llm,https://github.com/hannibal046/awesome-llm,LLM論文・学習/推論フレームワーク・チュートリアル・ベンチマーク集。,2026-12
+99,12,最新トレンドを追うための「Awesome」ディレクトリ,irresi/awesome-agentic-knowledge-base,https://github.com/irresi/awesome-agentic-knowledge-base,RAGFlow、Mem0、LlamaIndex、Haystack等のエージェント知識基盤マップ。,2026-12
+100,12,最新トレンドを追うための「Awesome」ディレクトリ,EdisonTKPcom/Awesome-Craft-Spark,https://github.com/EdisonTKPcom/Awesome-Craft-Spark,bolt.diy、Dyad、Onlook、UI生成ツール等を集めたキュレーションリスト。,2026-12
