@@ -22,7 +22,8 @@ AI駆動開発（AI-Driven Development）に役立つGitHubリポジトリをは
 │   └── snapshots/
 │       └── 2026-12-21-github-metadata.json    # API取得時の生JSONスナップショット
 └── articles/
-    ├── editorial-plan.md                      # note記事の企画案・連載構成・執筆チェックリスト
+    ├── editorial-plan.md                      # note記事の企画案・連載構成・ビジュアルガイド・執筆チェックリスト
+    ├── assets/                                # 見出し画像・図解アセット（連載統一の水彩テイスト）
     └── drafts/                                # note記事の下書き・公開原稿
 ```
 
