@@ -18,13 +18,18 @@ AI駆動開発（AI-Driven Development）に役立つGitHubリポジトリをは
 ├── resources/
 │   ├── github-repos-100.md                    # 初めてのAI駆動開発に役立つGitHubリポジトリ100選（2026年12月版・API一次確認済）
 │   ├── github-repos-100.csv                   # 100選の構造化データ（スター数・ライセンス・アーカイブ状態等付き）
+│   ├── repo-usecases-100.md                   # 全100リポジトリ「個人で何を作れるか」完全逆引きカタログ（AIポン出しとの違い付き）
 │   ├── verification-report-2026-12-21.md      # GitHub API 一次検証レポート（アーカイブ3件・移転4件・Void訂正・ライセンス監査）
 │   └── snapshots/
 │       └── 2026-12-21-github-metadata.json    # API取得時の生JSONスナップショット
 └── articles/
     ├── editorial-plan.md                      # note記事の企画案・連載構成・ビジュアルガイド・執筆チェックリスト
     ├── assets/                                # 見出し画像・図解アセット（連載統一の水彩テイスト）
-    └── drafts/                                # note記事の下書き・公開原稿
+    │   └── 02-cover-what-you-can-build.png    # 記事02の見出し画像（16:9・水彩デスクテイスト）
+    ├── drafts/                                # note記事の下書き・公開原稿
+    │   └── 02-what-you-can-build-from-ai-pomdashi-to-hobby-maker.md  # 記事02：AIポン出し卒業！個人で作れる12の週末プロジェクト
+    └── interactive/                           # 読者向けインタラクティブWebツール（単一HTML・オフライン動作可）
+        └── weekend-project-finder.html        # 12の週末レシピ診断＆全100リポジトリ「何を作れる？」逆引きエクスプローラー
 ```
 
 ## メタデータの再取得（スナップショット更新）

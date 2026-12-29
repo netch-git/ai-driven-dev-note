@@ -16,12 +16,13 @@
 | 記事ID | タイトル案 | 対象範囲 | 狙い・フック |
 |---|---|---|---|
 | `01` | **【2026年12月最新・保存版】初めてのGitHub超入門 × AI駆動開発に役立つリポジトリ100選｜古い情報でつまずかない完全ガイド**（[原稿済](./drafts/01-first-github-and-ai-dev-repos-100.md)） | 初めてのGitHub入門＋12分野100選＋非推奨枠＋ライセンス/セキュリティ | 保存版ハブ記事。GitHub初心者の心理的ハードルを下げつつ、最初に「避けるべきアーカイブ済みリポジトリ」を明示して差別化。 |
-| `02` | **もう「それ古いよ」と言われない｜2026年にアーカイブ・非推奨になった主要AI開発ツールと移行先まとめ（＋Void現役復活の注意点）** | AutoGen / Continue / Roo Code / Refact.ai / openai/skills / GSD / Tabby / Flowise / Void訂正 | 初心者が過去記事・YouTubeでつまずきやすい落とし穴を先回り解説。一次確認で判明した「Void現役継続」「GSD・Tabby・Flowiseアーカイブ」が差別化フック。 |
-| `03` | **バイブコーディングから卒業する「仕様駆動開発（SDD）」入門｜spec-kit・OpenSpec・cc-sdd・DESIGN.md実践ガイド** | 分野2（No.11〜20） | 2026年の開発トレンドである仕様駆動＋ルール設計に特化。日本語README付きの `gotalab/cc-sdd`（MIT）や `open-gsd/gsd-core`（旧GSD移行先）も収録。 |
-| `04` | **ターミナル派？IDE派？オープンソースAIコーディングエージェント徹底比較（Aider / Cline / Goose / Void / Gemini CLI / Codex / OpenCode）** | 分野3（No.21〜30） | 導入ハードル・ローカルモデル対応・権限リスクの観点で比較。移転済みの `aaif-goose/goose`・`anomalyco/opencode`（MIT確定）と現役復帰の `voideditor/void` を紹介。 |
-| `05` | **MCP＆エージェントスキル入門｜Context7・Playwright MCP・公式スキルで開発体験を一段引き上げる** | 分野4・5（No.31〜47） | 実務に効くMCPとスキルを厳選し、セキュリティ上の注意点やルート `LICENSE` 未配置リポジトリの扱いを解説。 |
-| `06` | **AIエージェント導入前に知っておきたい「セキュリティ＆ライセンス」チェックリスト** | 選定時の留意点＋分野11（評価・観測） | MCP脆弱性動向・サンドボックス分離・非商用ライセンス（`GitNexus` 等）・GPL混在（`Serena`）・`ee/` 商用混在、`Portkey` / `Langfuse` の実務導入を解説。 |
-| `07` | **完全無料＆ローカルで始めるAI駆動開発｜Ollama・Open WebUI・AnythingLLM・Unsloth・Simスターターガイド** | 分野8・10（No.66〜71, 79〜85） | 課金やデータ外部送信を避けたい層向けのハンズオン記事。`Open WebUI` 独自ライセンスやアーカイブ済みの `Flowise`→`Sim` 移行も明記。 |
+| `02` | **AIポン出し卒業！個人で作れる12の週末プロジェクト｜GitHubオープンソース実践レシピ集**（[原稿済](./drafts/02-what-you-can-build-from-ai-pomdashi-to-hobby-maker.md) ／ [見出し画像](./assets/02-cover-what-you-can-build.png) ／ [逆引き100選](../resources/repo-usecases-100.md) ／ [インタラクティブ診断](./interactive/weekend-project-finder.html)） | 全12分野横断・3ステージ12レシピ（45リポジトリ連携）＋全100リポジトリ逆引き | 「各リポジトリで個人は何を作れるのか？」に真っ向から回答。AIポン出しから卒業して趣味レベルのものづくりへ脱皮したい駆け出しエンジニア＆一般読者向けフラグシップ記事。 |
+| `03` | **もう「それ古いよ」と言われない｜2026年にアーカイブ・非推奨になった主要AI開発ツールと移行先まとめ（＋Void現役復活の注意点）** | AutoGen / Continue / Roo Code / Refact.ai / openai/skills / GSD / Tabby / Flowise / Void訂正 | 初心者が過去記事・YouTubeでつまずきやすい落とし穴を先回り解説。一次確認で判明した「Void現役継続」「GSD・Tabby・Flowiseアーカイブ」が差別化フック。 |
+| `04` | **バイブコーディングから卒業する「仕様駆動開発（SDD）」入門｜spec-kit・OpenSpec・cc-sdd・DESIGN.md実践ガイド** | 分野2（No.11〜20） | 2026年の開発トレンドである仕様駆動＋ルール設計に特化。日本語README付きの `gotalab/cc-sdd`（MIT）や `open-gsd/gsd-core`（旧GSD移行先）も収録。 |
+| `05` | **ターミナル派？IDE派？オープンソースAIコーディングエージェント徹底比較（Aider / Cline / Goose / Void / Gemini CLI / Codex / OpenCode）** | 分野3（No.21〜30） | 導入ハードル・ローカルモデル対応・権限リスクの観点で比較。移転済みの `aaif-goose/goose`・`anomalyco/opencode`（MIT確定）と現役復帰の `voideditor/void` を紹介。 |
+| `06` | **MCP＆エージェントスキル入門｜Context7・Playwright MCP・公式スキルで開発体験を一段引き上げる** | 分野4・5（No.31〜47） | 実務に効くMCPとスキルを厳選し、セキュリティ上の注意点やルート `LICENSE` 未配置リポジトリの扱いを解説。 |
+| `07` | **AIエージェント導入前に知っておきたい「セキュリティ＆ライセンス」チェックリスト** | 選定時の留意点＋分野11（評価・観測） | MCP脆弱性動向・サンドボックス分離・非商用ライセンス（`GitNexus` 等）・GPL混在（`Serena`）・`ee/` 商用混在、`Portkey` / `Langfuse` の実務導入を解説。 |
+| `08` | **完全無料＆ローカルで始めるAI駆動開発｜Ollama・Open WebUI・AnythingLLM・Unsloth・Simスターターガイド** | 分野8・10（No.66〜71, 79〜85） | 課金やデータ外部送信を避けたい層向けのハンズオン記事。`Open WebUI` 独自ライセンスやアーカイブ済みの `Flowise`→`Sim` 移行も明記。 |
 
 ---
 
