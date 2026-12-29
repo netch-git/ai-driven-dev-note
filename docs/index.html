@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIポン出し卒業！週末プロジェクト逆引きファインダー（検証済みGitHub 100選）</title>
+<meta name="description" content="AIポン出し卒業！2026年12月21日にGitHub APIで全件検証済みの現役100リポジトリから、個人で作れる12の週末プロジェクトと「何を作れる？」逆引き検索ができるインタラクティブ図鑑。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AIポン出し卒業！週末プロジェクト逆引きファインダー（検証済みGitHub 100選）">
+<meta property="og:description" content="12の週末プロジェクトレシピ診断＆全100リポジトリ「何を作れる？」逆引き検索。スキル・所要時間・ライセンス安心度で今週末の1本が見つかります。">
+<meta property="og:url" content="https://netch-git.github.io/ai-driven-dev-note/">
+<meta property="og:image" content="https://netch-git.github.io/ai-driven-dev-note/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIポン出し卒業！週末プロジェクト逆引きファインダー（検証済みGitHub 100選）">
+<meta name="twitter:description" content="12の週末プロジェクトレシピ診断＆全100リポジトリ「何を作れる？」逆引き検索。">
+<meta name="twitter:image" content="https://netch-git.github.io/ai-driven-dev-note/og-cover.png">
+<style>
+  :root {
+    --bg-paper: #FAF6EE;
+    --bg-card: #FFFDF8;
+    --bg-soft: #F3ECE0;
+    --bg-tint: #F7F1E4;
+    --ink: #2E2A24;
+    --ink-muted: #655C4F;
+    --ink-light: #8A7F6F;
+    --green: #5A8F3D;
+    --green-dark: #436E2C;
+    --green-soft: #EBF4E3;
+    --green-border: #C2DAB0;
+    --amber: #E6A94C;
+    --amber-dark: #A66E17;
+    --amber-soft: #FDF3DF;
+    --amber-border: #EAD09B;
+    --terracotta: #C25943;
+    --terracotta-soft: #FCECE8;
+    --terracotta-border: #E8BCB1;
+    --slate-soft: #EFECE6;
+    --slate-border: #D5CCB9;
+    --border: #E2D7C3;
+    --shadow-sm: 0 2px 8px rgba(46, 42, 36, 0.05);
+    --shadow-md: 0 6px 20px rgba(46, 42, 36, 0.08);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "BIZ UDPGothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background-color: var(--bg-paper);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(230, 169, 76, 0.13) 0%, transparent 38%),
+      radial-gradient(circle at 88% 12%, rgba(90, 143, 61, 0.11) 0%, transparent 40%),
+      radial-gradient(circle at 80% 85%, rgba(230, 169, 76, 0.09) 0%, transparent 42%),
+      radial-gradient(rgba(138, 127, 111, 0.10) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+    background-attachment: fixed;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--green-dark); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }
+
+  /* Hero Header */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #FFFDF8 0%, #FBF5E8 58%, #F2F7EB 100%);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 28px 30px 24px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(90, 143, 61, 0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    border: 1px solid var(--green-border);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: #FFFDF8;
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+  }
+
+  .stat-pill.clickable {
+    cursor: pointer;
+    background: var(--amber-soft);
+    border-color: var(--amber-border);
+    color: var(--amber-dark);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .stat-pill.clickable:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hero-title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .hero-emblem {
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #F5FAEC, #FDF4E0);
+    border: 1.5px solid var(--green-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(90, 143, 61, 0.12);
+  }
+
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3vw, 31px);
+    line-height: 1.28;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 .accent-underline {
+    background: linear-gradient(transparent 62%, rgba(184, 242, 41, 0.48) 62%);
+    padding: 0 3px;
+    border-radius: 4px;
+  }
+
+  .hero-desc {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 14.5px;
+    max-width: 860px;
+  }
+
+  /* Navigation Tabs */
+  .main-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 6px;
+    background: rgba(255, 253, 248, 0.85);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tab-btn {
+    flex: 1 1 200px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .tab-btn:hover {
+    background: var(--bg-soft);
+    color: var(--ink);
+  }
+
+  .tab-btn.active {
+    background: var(--green);
+    color: #FFFFFF;
+    border-color: var(--green-dark);
+    box-shadow: 0 4px 12px rgba(90, 143, 61, 0.25);
+  }
+
+  .tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(46, 42, 36, 0.08);
+    color: inherit;
+  }
+
+  .tab-btn.active .tab-count {
+    background: rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Quick Filter / Matcher Panel */
+  .panel-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 22px;
+  }
+
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .panel-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .filter-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .filter-group label.group-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 7px;
+    letter-spacing: 0.03em;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .filter-pill {
+    border: 1px solid var(--border);
+    background: var(--bg-paper);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .filter-pill:hover {
+    border-color: var(--green);
+    color: var(--green-dark);
+    background: var(--green-soft);
+  }
+
+  .filter-pill.active {
+    background: var(--green);
+    border-color: var(--green-dark);
+    color: #FFFFFF;
+  }
+
+  .filter-pill.amber.active {
+    background: var(--amber);
+    border-color: var(--amber-dark);
+    color: #2E2A24;
+  }
+
+  .filter-pill.warn.active {
+    background: var(--terracotta);
+    border-color: #9C4230;
+    color: #FFFFFF;
+  }
+
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1.5px dashed var(--border);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-card);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: var(--bg-soft); }
+
+  .btn-primary {
+    background: var(--green);
+    border-color: var(--green-dark);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: var(--green-dark); }
+
+  .btn-amber {
+    background: var(--amber-soft);
+    border-color: var(--amber-border);
+    color: var(--amber-dark);
+  }
+  .btn-amber:hover { background: #FBE9C4; }
+
+  .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--ink-muted);
+  }
+  .btn-ghost:hover { background: var(--bg-soft); color: var(--ink); }
+
+  .result-meta {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .gacha-banner {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(90deg, #FDF5E2, #EFF6E8);
+    border: 1.5px solid var(--amber-border);
+    font-size: 13.5px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .gacha-banner.show { display: flex; }
+
+  /* Stage Headers & Recipe Grid */
+  .stage-section {
+    margin-bottom: 30px;
+  }
+
+  .stage-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    border: 1.5px solid var(--border);
+  }
+
+  .stage-header.stage-1 {
+    background: linear-gradient(90deg, #EEF6E6, #FAF6EE);
+    border-color: var(--green-border);
+  }
+  .stage-header.stage-2 {
+    background: linear-gradient(90deg, #FDF4E1, #FAF6EE);
+    border-color: var(--amber-border);
+  }
+  .stage-header.stage-3 {
+    background: linear-gradient(90deg, #F6EFE6, #F2F6EC);
+    border-color: #D7CBB6;
+  }
+
+  .stage-header h2 {
+    margin: 0;
+    font-size: 17.5px;
+    color: var(--ink);
+  }
+
+  .stage-header p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(490px, 1fr));
+    gap: 18px;
+  }
+
+  @media (max-width: 600px) {
+    .recipe-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .recipe-card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 20px 18px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .recipe-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: #D2C3A8;
+  }
+
+  .recipe-card.bookmarked {
+    border-color: var(--amber);
+    box-shadow: 0 4px 18px rgba(230, 169, 76, 0.18);
+  }
+
+  .recipe-card.highlight-pulse {
+    animation: pulseGlow 1.8s ease;
+  }
+
+  @keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(90, 143, 61, 0.55); }
+    50% { box-shadow: 0 0 0 10px rgba(90, 143, 61, 0.12); }
+    100% { box-shadow: var(--shadow-sm); }
+  }
+
+  .recipe-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .recipe-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  .recipe-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--bg-tint);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .recipe-num {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--green-dark);
+    letter-spacing: 0.04em;
+    font-family: var(--font-mono);
+  }
+
+  .recipe-title {
+    margin: 1px 0 2px;
+    font-size: 18px;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .recipe-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .bookmark-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-paper);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .bookmark-btn:hover {
+    border-color: var(--amber);
+    background: var(--amber-soft);
+    color: var(--amber-dark);
+  }
+
+  .bookmark-btn.active {
+    background: var(--amber);
+    border-color: var(--amber-dark);
+    color: #2E2A24;
+  }
+
+  .meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border: 1px solid transparent;
+  }
+
+  .badge-skill {
+    background: var(--green-soft);
+    color: var(--green-dark);
+    border-color: var(--green-border);
+  }
+  .badge-time {
+    background: var(--amber-soft);
+    color: var(--amber-dark);
+    border-color: var(--amber-border);
+  }
+  .badge-cost {
+    background: var(--bg-soft);
+    color: var(--ink-muted);
+    border-color: var(--border);
+  }
+
+  .recipe-vision {
+    margin: 0;
+    font-size: 13.8px;
+    color: var(--ink);
+    background: var(--bg-paper);
+    padding: 10px 13px;
+    border-radius: var(--radius-sm);
+    border-left: 3.5px solid var(--green);
+  }
+
+  /* Before / After box */
+  .ba-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .ba-grid { grid-template-columns: 1fr; }
+  }
+
+  .ba-box {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .ba-box.before {
+    background: var(--terracotta-soft);
+    border: 1px solid var(--terracotta-border);
+  }
+
+  .ba-box.after {
+    background: var(--green-soft);
+    border: 1px solid var(--green-border);
+  }
+
+  .ba-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    letter-spacing: 0.03em;
+  }
+  .ba-box.before .ba-label { color: var(--terracotta); }
+  .ba-box.after .ba-label { color: var(--green-dark); }
+
+  /* Linked Repos inside Recipe */
+  .section-mini-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    margin: 0 0 6px;
+    letter-spacing: 0.02em;
+  }
+
+  .linked-repos {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .linked-repo-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 10px;
+    background: #FCF9F2;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+  }
+
+  .linked-repo-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .repo-no-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--bg-soft);
+    color: var(--ink);
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+
+  .repo-link {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--green-dark);
+    font-size: 12.5px;
+  }
+
+  .repo-star-mini {
+    font-size: 11.5px;
+    color: var(--amber-dark);
+    font-weight: 700;
+  }
+
+  .inspect-btn {
+    border: 1px solid var(--border);
+    background: #FFFDF8;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .inspect-btn:hover {
+    border-color: var(--green);
+    color: var(--green-dark);
+    background: var(--green-soft);
+  }
+
+  /* License Pills */
+  .lic-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .lic-safe {
+    background: var(--green-soft);
+    color: var(--green-dark);
+    border-color: var(--green-border);
+  }
+
+  .lic-noncommercial {
+    background: var(--terracotta-soft);
+    color: #9E3320;
+    border-color: var(--terracotta-border);
+  }
+
+  .lic-copyleft {
+    background: #FDEFE2;
+    color: #9E4E12;
+    border-color: #ECC5A2;
+  }
+
+  .lic-custom {
+    background: var(--amber-soft);
+    color: #8F5C0D;
+    border-color: var(--amber-border);
+  }
+
+  .lic-nolicense {
+    background: var(--slate-soft);
+    color: #5C5447;
+    border-color: var(--slate-border);
+  }
+
+  .priv-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #FCECE8;
+    color: #9E3320;
+    border: 1px solid #E8BCB1;
+  }
+
+  /* Caution strip */
+  .caution-note {
+    font-size: 12px;
+    color: var(--ink-muted);
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    padding: 8px 11px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Interactive 3-step checklist */
+  .checklist-box {
+    background: #FBF8F1;
+    border: 1.5px dashed #D6C9B0;
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-top: auto;
+  }
+
+  .checklist-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    background: #EAE1D0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), #7BB54B);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 5px 4px;
+    cursor: pointer;
+    font-size: 12.8px;
+    line-height: 1.5;
+    border-radius: 6px;
+    transition: background 0.12s ease;
+  }
+  .step-item:hover { background: rgba(90, 143, 61, 0.06); }
+
+  .step-item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--green);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .step-item.done span {
+    text-decoration: line-through;
+    color: var(--ink-light);
+  }
+
+  /* Tab 2: 100 Repos Explorer */
+  .search-controls {
+    display: grid;
+    grid-template-columns: 1.5fr 1.2fr 0.9fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 800px) {
+    .search-controls { grid-template-columns: 1fr; }
+  }
+
+  .text-input, .select-input {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .text-input:focus, .select-input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(90, 143, 61, 0.14);
+    background: #FFFFFF;
+  }
+
+  .repo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 480px) {
+    .repo-grid { grid-template-columns: 1fr; }
+  }
+
+  .repo-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 15px;
+    padding: 15px 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+
+  .repo-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: #CFC1A6;
+  }
+
+  .repo-card.focus-highlight {
+    border-color: var(--green);
+    box-shadow: 0 0 0 4px rgba(90, 143, 61, 0.22);
+  }
+
+  .repo-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .repo-name-block {
+    min-width: 0;
+  }
+
+  .repo-title-link {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--green-dark);
+    word-break: break-word;
+    display: inline-block;
+  }
+
+  .repo-renamed {
+    display: block;
+    font-size: 11px;
+    color: var(--ink-light);
+    font-family: var(--font-mono);
+  }
+
+  .star-pill {
+    flex-shrink: 0;
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    color: var(--amber-dark);
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .repo-cat-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .cat-chip {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .lang-chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-light);
+  }
+
+  .repo-idea {
+    background: var(--green-soft);
+    border-left: 3px solid var(--green);
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 12.6px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .repo-summary {
+    margin: 0;
+    font-size: 12.6px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  .build-tag {
+    background: var(--bg-paper);
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .build-tag:hover {
+    border-color: var(--green);
+    color: var(--green-dark);
+    background: var(--green-soft);
+  }
+
+  .recipe-backlink {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    color: var(--amber-dark);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .recipe-backlink:hover { background: #FBE8BF; }
+
+  /* My Weekend Plan Tab */
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--bg-card);
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius-lg);
+    color: var(--ink-muted);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--ink);
+    color: #FAF6EE;
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(46, 42, 36, 0.28);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 999;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 38px;
+    padding: 20px 22px;
+    background: rgba(255, 253, 248, 0.85);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 14px 12px 48px; }
+    .hero { padding: 20px 18px; }
+    .hero-emblem { display: none; }
+    .recipe-top { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hero">
+    <div class="hero-top">
+      <span class="hero-eyebrow">🌿 連載『初めてのGitHub × AI駆動開発』第2回 インタラクティブ付録</span>
+      <div class="hero-badge-row">
+        <span class="stat-pill">📅 2026-12-21 検証済</span>
+        <span class="stat-pill">✅ 100件すべて現役（アーカイブ0件）</span>
+        <button type="button" class="stat-pill clickable" id="headerPlanBtn">⭐ 週末の選択：<strong id="headerBookmarkCount">0</strong>件</button>
+      </div>
+    </div>
+    <div class="hero-title-wrap">
+      <div class="hero-emblem" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+          <rect x="5" y="7" width="26" height="22" rx="4" fill="#FFFDF8" stroke="#5A8F3D" stroke-width="2.2"/>
+          <path d="M18 7V29" stroke="#C2DAB0" stroke-width="1.8" stroke-dasharray="2.5 2"/>
+          <path d="M9 13H15M9 18H14M21 13H27" stroke="#5A8F3D" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="21" r="3.2" fill="#E6A94C" stroke="#A66E17" stroke-width="1.5"/>
+          <path d="M27 5L28.2 7.8L31 9L28.2 10.2L27 13L25.8 10.2L23 9L25.8 7.8L27 5Z" fill="#E6A94C"/>
+        </svg>
+      </div>
+      <div>
+        <h1><span class="accent-underline">AIポン出し卒業！</span>週末プロジェクト逆引きファインダー</h1>
+        <p class="hero-desc">
+          「ChatGPTに1回聞いてコピペして終わり」から一歩先へ。一次検証済みのGitHubリポジトリ100選を
+          <strong>設計図 × 手足 × 記憶 × 仕上げ</strong> として組み合わせ、今週末に自分の手で作れる12のレシピ＆全100リポジトリ逆引き辞典から「作りたい1本」を見つけましょう。
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-tabs" role="tablist" aria-label="表示切替">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="recipes">
+      <span>🌿 12の週末プロジェクトレシピ</span>
+      <span class="tab-count" id="tabRecipeCount">12</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="repos">
+      <span>📚 全100リポジトリ「何を作れる？」逆引き</span>
+      <span class="tab-count" id="tabRepoCount">100</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="plan">
+      <span>⭐ 私の週末プラン</span>
+      <span class="tab-count" id="tabPlanCount">0</span>
+    </button>
+  </nav>
+
+  <!-- TAB 1: 12 WEEKEND RECIPES -->
+  <section id="panel-recipes" class="tab-panel active" role="tabpanel">
+    <div class="panel-card">
+      <div class="panel-header">
+        <h2 class="panel-title">🧭 30秒でしぼり込み：今の自分に合う週末プロジェクトを探す</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-amber" id="gachaBtn">🎲 おまかせで1本引く</button>
+          <button type="button" class="btn btn-ghost" id="resetRecipeFilters">条件リセット</button>
+        </div>
+      </div>
+
+      <div class="filter-groups">
+        <div class="filter-group">
+          <label class="group-label">🎯 レベル・目標</label>
+          <div class="pill-row" data-filter-group="skill">
+            <button type="button" class="filter-pill active" data-value="all">すべて</button>
+            <button type="button" class="filter-pill" data-value="一般読者・入門">一般読者・入門</button>
+            <button type="button" class="filter-pill" data-value="脱AIポン出し">脱AIポン出し</button>
+            <button type="button" class="filter-pill" data-value="趣味プロダクト">趣味プロダクト</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label class="group-label">⏱ 使える時間</label>
+          <div class="pill-row" data-filter-group="time">
+            <button type="button" class="filter-pill active" data-value="all">すべて</button>
+            <button type="button" class="filter-pill amber" data-value="2時間">2時間</button>
+            <button type="button" class="filter-pill amber" data-value="半日">半日</button>
+            <button type="button" class="filter-pill amber" data-value="週末2日">週末2日</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label class="group-label">💰 コスト感</label>
+          <div class="pill-row" data-filter-group="cost">
+            <button type="button" class="filter-pill active" data-value="all">すべて</button>
+            <button type="button" class="filter-pill" data-value="完全無料・ローカル可">完全無料・ローカル可</button>
+            <button type="button" class="filter-pill" data-value="無料枠あり">無料枠あり</button>
+            <button type="button" class="filter-pill" data-value="API従量">API従量</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; flex:1;">
+          <input type="search" id="recipeSearch" class="text-input" style="max-width:340px;" placeholder="レシピ検索（例：PDF、Obsidian、ローカル、テスト…）">
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--ink-muted); cursor:pointer;">
+            <input type="checkbox" id="bookmarkedOnlyToggle" style="accent-color:var(--amber); width:16px; height:16px;">
+            ⭐ 選んだレシピだけ表示
+          </label>
+        </div>
+        <div class="result-meta" id="recipeResultMeta">表示中：12 / 12 レシピ</div>
+      </div>
+
+      <div class="gacha-banner" id="gachaBanner">
+        <div id="gachaText"></div>
+        <button type="button" class="btn btn-primary" id="gachaJumpBtn">このレシピを見る ↓</button>
+      </div>
+    </div>
+
+    <div id="recipesContainer"></div>
+  </section>
+
+  <!-- TAB 2: ALL 100 REPOS REVERSE LOOKUP -->
+  <section id="panel-repos" class="tab-panel" role="tabpanel">
+    <div class="panel-card">
+      <div class="panel-header">
+        <h2 class="panel-title">📚 全100リポジトリ「何を作れる？」逆引き検索</h2>
+        <button type="button" class="btn btn-ghost" id="resetRepoFilters">条件リセット</button>
+      </div>
+
+      <div class="search-controls">
+        <input type="search" id="repoSearch" class="text-input" placeholder="キーワード検索（リポジトリ名・作れるもの・分野・MIT等）">
+        <select id="repoCategory" class="select-input" aria-label="分野フィルタ"></select>
+        <select id="repoSort" class="select-input" aria-label="並び替え">
+          <option value="no-asc">並び替え：番号順 (No.1 → 100)</option>
+          <option value="stars-desc">並び替え：スター数が多い順 (★降順)</option>
+          <option value="stars-asc">並び替え：スター数が少ない順 (穴場順)</option>
+          <option value="pushed-desc">並び替え：最終更新が新しい順</option>
+        </select>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <div class="pill-row" id="licenseFilterRow">
+          <button type="button" class="filter-pill active" data-lic="all">すべてのライセンス (100)</button>
+          <button type="button" class="filter-pill" data-lic="safe">✅ 商用安心のみ (MIT / Apache-2.0 / CC0)</button>
+          <button type="button" class="filter-pill warn" data-lic="caution">⚠️ 要注意のみ（非商用・コピーレフト・独自・未配置）</button>
+        </div>
+        <div class="result-meta" id="repoResultMeta">表示中：100 / 100 リポジトリ</div>
+      </div>
+
+      <div class="filter-group">
+        <label class="group-label">🏷️ 「作れるもの」タグでクイック絞り込み</label>
+        <div class="pill-row" id="buildTagFilterRow"></div>
+      </div>
+    </div>
+
+    <div class="repo-grid" id="reposContainer"></div>
+  </section>
+
+  <!-- TAB 3: MY WEEKEND PLAN -->
+  <section id="panel-plan" class="tab-panel" role="tabpanel">
+    <div class="panel-card">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">⭐ 私の週末プラン（ローカル保存）</h2>
+          <p style="margin:4px 0 0; font-size:13px; color:var(--ink-muted);">
+            「週末の1本に選ぶ」でブックマークしたレシピや、ステップを進めたチェックリストがここにまとまります（ブラウザの <code>localStorage</code> に自動保存）。
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="copyPlanMdBtn">📋 Markdownでコピー</button>
+          <button type="button" class="btn btn-ghost" id="clearPlanBtn">進捗と選択をリセット</button>
+        </div>
+      </div>
+      <div class="result-meta" id="planSummaryMeta">選択中：0レシピ ／ 完了ステップ：0 / 36</div>
+    </div>
+    <div id="planContainer"></div>
+  </section>
+
+  <footer class="footer">
+    <strong>📌 データ基準・ライセンス見方ガイド</strong>
+    <div class="legend-row">
+      <span class="lic-pill lic-safe">✅ MIT / Apache-2.0 / CC0（商用安心）</span>
+      <span class="lic-pill lic-noncommercial">⛔ 非商用限定（業務利用NG）</span>
+      <span class="lic-pill lic-copyleft">⚠️ コピーレフト（AGPL / GPL / CC-BY-SA）</span>
+      <span class="lic-pill lic-custom">⚠️ 独自・混在条件（ee/商用枠・Fair-code等）</span>
+      <span class="lic-pill lic-nolicense">⚠️ LICENSE未配置（事前確認推奨）</span>
+      <span class="priv-pill">🛡️ 高権限・Docker隔離推奨（No.30 OpenClaw）</span>
+    </div>
+    <div>
+      収録データ：<code>resources/github-repos-100.csv</code>（2026年12月21日 一次検証スナップショット準拠・全100リポジトリすべてアクティブ／アーカイブ済み0件）。
+      スター数・リリース・ライセンス条件は最新のリポジトリ画面でもあわせてご確認ください。
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  const REPOS = [{"no": 1, "category_no": 1, "category_name": "基礎学習・入門ロードマップ・公式教材", "listed_repo": "microsoft/AI-For-Beginners", "canonical_repo": "microsoft/AI-For-Beginners", "renamed": false, "url": "https://github.com/microsoft/AI-For-Beginners", "stars": 72127, "forks": 14146, "lang": "Jupyter Notebook", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-20", "latest_release": "", "verified_at": "2026-12-21", "summary": "Microsoft公開の12週間AIカリキュラム。シンボリックAIからニューラルネットワークまで体系的に学習可能。", "idea": "AIの仕組みを週末12章で体験しながらミニ分類アプリを自作", "tags": ["学習・ネタ探し"], "recipes": [], "high_privilege": false}, {"no": 2, "category_no": 1, "category_name": "基礎学習・入門ロードマップ・公式教材", "listed_repo": "microsoft/ML-For-Beginners", "canonical_repo": "microsoft/ML-For-Beginners", "renamed": false, "url": "https://github.com/microsoft/ML-For-Beginners", "stars": 92948, "forks": 23121, "lang": "Jupyter Notebook", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-20", "latest_release": "", "verified_at": "2026-12-21", "summary": "Microsoft製の機械学習入門カリキュラム。AIの意思決定の基礎を網羅。", "idea": "身近な表データ（家計・趣味記録）で予測モデルを実験", "tags": ["学習・ネタ探し"], "recipes": [], "high_privilege": false}, {"no": 3, "category_no": 1, "category_name": "基礎学習・入門ロードマップ・公式教材", "listed_repo": "microsoft/generative-ai-for-beginners", "canonical_repo": "microsoft/generative-ai-for-beginners", "renamed": false, "url": "https://github.com/microsoft/generative-ai-for-beginners", "stars": 125786, "forks": 67975, "lang": "Jupyter Notebook", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-20", "latest_release": "", "verified_at": "2026-12-21", "summary": "21レッスン構成の生成AIアプリ開発入門。Python・TypeScript中心（Lesson 17はPythonと.NET対応）。", "idea": "Python/TSで最初のチャット・要約アプリを21レッスンで完走", "tags": ["学習・ネタ探し", "Webアプリ・UI"], "recipes": [], "high_privilege": false}, {"no": 4, "category_no": 1, "category_name": "基礎学習・入門ロードマップ・公式教材", "listed_repo": "dair-ai/Prompt-Engineering-Guide", "canonical_repo": "dair-ai/Prompt-Engineering-Guide", "renamed": false, "url": "https://github.com/dair-ai/Prompt-Engineering-Guide", "stars": 80961, "forks": 8848, "lang": "MDX", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-03-11", "latest_release": "", "verified_at": "2026-12-21", "summary": "Chain-of-Thought（CoT）やReActまで網羅するプロンプトエンジニアリングの体系的ガイド。", "idea": "再現性の高い自分専用プロンプト設計テンプレート集を作成", "tags": ["学習・ネタ探し", "仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 5, "category_no": 1, "category_name": "基礎学習・入門ロードマップ・公式教材", "listed_repo": "mlabonne/llm-course", "canonical_repo": "mlabonne/llm-course", "renamed": false, "url": "https://github.com/mlabonne/llm-course", "stars": 85906, "forks": 9991, "lang": "", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-02-05", "latest_release": "", "verified_at": "2026-12-21", "summary": "ファインチューニング、量子化、RAGデプロイまでを扱うLLM開発ロードマップ。", "idea": "量子化・RAG・ファインチューニングの全体地図を手元に常備", "tags": ["学習・ネタ探し", "ローカル無料"], "recipes": [], "high_privilege": false}, {"no": 6, "category_no": 1, "category_name": "基礎学習・入門ロードマップ・公式教材", "listed_repo": "huggingface/agents-course", "canonical_repo": "huggingface/agents-course", "renamed": false, "url": "https://github.com/huggingface/agents-course", "stars": 36908, "forks": 2651, "lang": "MDX", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-01", "latest_release": "", "verified_at": "2026-12-21", "summary": "Hugging Face公式のエージェント開発コース。外部ツール呼び出しを含む実装手順を解説。", "idea": "ツールを呼べる自律ミニエージェントをハンズオンで構築", "tags": ["学習・ネタ探し", "エージェント構築"], "recipes": [], "high_privilege": false}, {"no": 7, "category_no": 1, "category_name": "基礎学習・入門ロードマップ・公式教材", "listed_repo": "anthropics/claude-cookbooks", "canonical_repo": "anthropics/claude-cookbooks", "renamed": false, "url": "https://github.com/anthropics/claude-cookbooks", "stars": 56604, "forks": 6964, "lang": "Jupyter Notebook", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-15", "latest_release": "", "verified_at": "2026-12-21", "summary": "Claude向けの実装ノートブック集。分類、RAG、Vision、Sub-agents、自動評価、JSON出力等を収録。", "idea": "Claudeの分類・RAG・Vision実装をコピペ改造して自分ツール化", "tags": ["学習・ネタ探し", "私設AI図書館・RAG"], "recipes": [], "high_privilege": false}, {"no": 8, "category_no": 1, "category_name": "基礎学習・入門ロードマップ・公式教材", "listed_repo": "openai/openai-cookbook", "canonical_repo": "openai/openai-cookbook", "renamed": false, "url": "https://github.com/openai/openai-cookbook", "stars": 78618, "forks": 13218, "lang": "Jupyter Notebook", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "", "verified_at": "2026-12-21", "summary": "OpenAI公式の実装レシピ集。Codex CLIによるコード刷新やAgents SDKとMCPの連携手順等を収録。", "idea": "Codex CLI連携やAgents SDK＋MCPの公式レシピを週末再現", "tags": ["学習・ネタ探し", "エージェント構築"], "recipes": [], "high_privilege": false}, {"no": 9, "category_no": 1, "category_name": "基礎学習・入門ロードマップ・公式教材", "listed_repo": "shubhamsaboo/awesome-llm-apps", "canonical_repo": "Shubhamsaboo/awesome-llm-apps", "renamed": false, "url": "https://github.com/Shubhamsaboo/awesome-llm-apps", "stars": 148794, "forks": 21963, "lang": "Python", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "", "verified_at": "2026-12-21", "summary": "RAGやエージェントなど、実際に動作するLLMアプリケーションの実装コード集。", "idea": "動くRAG・エージェント作例から気になる1本をクローン改造", "tags": ["学習・ネタ探し", "エージェント構築", "私設AI図書館・RAG"], "recipes": [], "high_privilege": false}, {"no": 10, "category_no": 1, "category_name": "基礎学習・入門ロードマップ・公式教材", "listed_repo": "microsoft/ai-agents-for-beginners", "canonical_repo": "microsoft/ai-agents-for-beginners", "renamed": false, "url": "https://github.com/microsoft/ai-agents-for-beginners", "stars": 83790, "forks": 27423, "lang": "Jupyter Notebook", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-19", "latest_release": "", "verified_at": "2026-12-21", "summary": "Microsoft公式の18レッスンAIエージェント入門コース。基礎設計からツール連携・マルチエージェント実装まで体系的に学習可能。", "idea": "18レッスンでマルチエージェントの基礎設計から実装まで習得", "tags": ["学習・ネタ探し", "エージェント構築"], "recipes": [{"id": 12, "title": "AI開発トレンドレーダー"}], "high_privilege": false}, {"no": 11, "category_no": 2, "category_name": "プロンプト・仕様駆動開発（SDD）・ルール集", "listed_repo": "f/awesome-chatgpt-prompts", "canonical_repo": "f/prompts.chat", "renamed": true, "url": "https://github.com/f/prompts.chat", "stars": 180485, "forks": 22890, "lang": "MDX", "spdx": "NOASSERTION", "license_note": "デュアルライセンス（コード部/コンテンツ部別規約）", "license_status": "custom", "license_safe": false, "license_label": "デュアルライセンス（コード部/コンテンツ部別規約）", "license_badge": "⚠️ 独自・混在条件", "license_detail": "デュアルライセンス（コード部/コンテンツ部別規約）", "pushed_at": "2026-12-21", "latest_release": "", "verified_at": "2026-12-21", "summary": "ChatGPT等のLLM向けプロンプト例を集めた定番リポジトリ。", "idea": "日常・学習・企画の定番プロンプト辞典を自分向けにアレンジ", "tags": ["学習・ネタ探し", "仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 12, "category_no": 2, "category_name": "プロンプト・仕様駆動開発（SDD）・ルール集", "listed_repo": "github/spec-kit", "canonical_repo": "github/spec-kit", "renamed": false, "url": "https://github.com/github/spec-kit", "stars": 156476, "forks": 14032, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v1.5.1", "verified_at": "2026-12-21", "summary": "GitHub公式の仕様駆動開発（Spec-Driven Development）向けツールキット。", "idea": "仕様書→計画→タスク→実装の流れで壊れにくい個人アプリ開発", "tags": ["仕様駆動・コーディング", "Webアプリ・UI"], "recipes": [{"id": 4, "title": "仕様駆動・個人Webアプリ開発"}], "high_privilege": false}, {"no": 13, "category_no": 2, "category_name": "プロンプト・仕様駆動開発（SDD）・ルール集", "listed_repo": "Fission-AI/OpenSpec", "canonical_repo": "Fission-AI/OpenSpec", "renamed": false, "url": "https://github.com/Fission-AI/OpenSpec", "stars": 77542, "forks": 5313, "lang": "TypeScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v2.4.2", "verified_at": "2026-12-21", "summary": "AIコーディングアシスタント向けの仕様駆動開発ツール。", "idea": "既存プロジェクトにも後から仕様書管理を組み込むSDD実践", "tags": ["仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 14, "category_no": 2, "category_name": "プロンプト・仕様駆動開発（SDD）・ルール集", "listed_repo": "gemini-cli-extensions/conductor", "canonical_repo": "gemini-cli-extensions/conductor", "renamed": false, "url": "https://github.com/gemini-cli-extensions/conductor", "stars": 3905, "forks": 310, "lang": "Python", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-09-01", "latest_release": "conductor-v0.4.1", "verified_at": "2026-12-21", "summary": "機能仕様の作成・計画・実装を支援するGemini CLI拡張機能。", "idea": "Gemini CLI上で仕様策定から実装計画まで一気通貫で進める", "tags": ["仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 15, "category_no": 2, "category_name": "プロンプト・仕様駆動開発（SDD）・ルール集", "listed_repo": "gotalab/cc-sdd", "canonical_repo": "gotalab/cc-sdd", "renamed": false, "url": "https://github.com/gotalab/cc-sdd", "stars": 3816, "forks": 285, "lang": "TypeScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-10-22", "latest_release": "v3.1.0", "verified_at": "2026-12-21", "summary": "Kiro着想の仕様駆動SDLCツール（v3.0・MIT）。17のAgent Skillsを8種のAIコーディングエージェントへ導入でき、日本語READMEあり。", "idea": "日本語README完備で8種AIエージェントに仕様駆動フロー導入", "tags": ["仕様駆動・コーディング"], "recipes": [{"id": 4, "title": "仕様駆動・個人Webアプリ開発"}], "high_privilege": false}, {"no": 16, "category_no": 2, "category_name": "プロンプト・仕様駆動開発（SDD）・ルール集", "listed_repo": "PatrickJS/awesome-cursorrules", "canonical_repo": "PatrickJS/awesome-cursorrules", "renamed": false, "url": "https://github.com/PatrickJS/awesome-cursorrules", "stars": 41258, "forks": 3606, "lang": "JavaScript", "spdx": "CC0-1.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "CC0-1.0", "license_badge": "✅ CC0-1.0", "license_detail": "CC0-1.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-05-30", "latest_release": "", "verified_at": "2026-12-21", "summary": "Cursorのルールファイル（.mdc）と設定の定番キュレーションリスト。", "idea": "言語・フレームワーク別の開発ルール(.mdc)を即座に整備", "tags": ["仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 17, "category_no": 2, "category_name": "プロンプト・仕様駆動開発（SDD）・ルール集", "listed_repo": "github/awesome-copilot", "canonical_repo": "github/awesome-copilot", "renamed": false, "url": "https://github.com/github/awesome-copilot", "stars": 42322, "forks": 5620, "lang": "JavaScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "", "verified_at": "2026-12-21", "summary": "GitHub Copilot向けのカスタム指示、エージェント、スキル、設定集。", "idea": "GitHub Copilot用のカスタム指示・スキルで個人開発を標準化", "tags": ["仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 18, "category_no": 2, "category_name": "プロンプト・仕様駆動開発（SDD）・ルール集", "listed_repo": "google-labs-code/design.md", "canonical_repo": "google-labs-code/design.md", "renamed": false, "url": "https://github.com/google-labs-code/design.md", "stars": 30154, "forks": 2386, "lang": "TypeScript", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-10", "latest_release": "0.4.0", "verified_at": "2026-12-21", "summary": "エージェントによるUI構築向けに主要デザインシステムを参考にしたDESIGN.md集。", "idea": "AIが作る画面を「それっぽい量産UI」から脱却させるDESIGN.md作成", "tags": ["Webアプリ・UI", "仕様駆動・コーディング"], "recipes": [{"id": 3, "title": "1時間プロトタイプ工房"}], "high_privilege": false}, {"no": 19, "category_no": 2, "category_name": "プロンプト・仕様駆動開発（SDD）・ルール集", "listed_repo": "shanraisshan/claude-code-best-practice", "canonical_repo": "shanraisshan/claude-code-best-practice", "renamed": false, "url": "https://github.com/shanraisshan/claude-code-best-practice", "stars": 74800, "forks": 7241, "lang": "HTML", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "", "verified_at": "2026-12-21", "summary": "ClaudeのMCP機能を開発ワークフローへ組み込む実践ノウハウ集。", "idea": "Claude Code＋MCPの実践ワークフローを自分の開発環境へ移植", "tags": ["仕様駆動・コーディング", "自動化・ボット"], "recipes": [], "high_privilege": false}, {"no": 20, "category_no": 2, "category_name": "プロンプト・仕様駆動開発（SDD）・ルール集", "listed_repo": "open-gsd/gsd-core", "canonical_repo": "open-gsd/gsd-core", "renamed": false, "url": "https://github.com/open-gsd/gsd-core", "stars": 12470, "forks": 913, "lang": "JavaScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v1.25.0", "verified_at": "2026-12-21", "summary": "旧 gsd-build/get-shit-done の正式後継リポジトリ。タスク分割・フレッシュコンテキスト実行・git自動化で品質低下を抑える仕様・実行基盤（日本語READMEあり）。", "idea": "タスク分割＋フレッシュコンテキスト＋Git自動化で品質劣化を防止", "tags": ["仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 21, "category_no": 3, "category_name": "AIコーディングエージェント・CLI・補完サーバー", "listed_repo": "Aider-AI/aider", "canonical_repo": "Aider-AI/aider", "renamed": false, "url": "https://github.com/Aider-AI/aider", "stars": 50562, "forks": 5197, "lang": "Python", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-05-22", "latest_release": "v0.86.0", "verified_at": "2026-12-21", "summary": "ターミナル型AIペアプログラミングツール。複数ファイル編集とGit自動コミットに対応し、100以上の言語を扱う。", "idea": "ターミナルで複数ファイル編集とGit自動コミットのペアプロ開発", "tags": ["仕様駆動・コーディング", "ローカル無料"], "recipes": [], "high_privilege": false}, {"no": 22, "category_no": 3, "category_name": "AIコーディングエージェント・CLI・補完サーバー", "listed_repo": "cline/cline", "canonical_repo": "cline/cline", "renamed": false, "url": "https://github.com/cline/cline", "stars": 72279, "forks": 8207, "lang": "TypeScript", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v4.1.30", "verified_at": "2026-12-21", "summary": "IDE統合型AIコーディングエージェント。ローカルモデル利用にも対応し、設定からテレメトリ停止が可能。", "idea": "VS Code内で仕様に沿って実装を進めるIDE統合エージェント環境", "tags": ["仕様駆動・コーディング", "Webアプリ・UI", "ローカル無料"], "recipes": [{"id": 4, "title": "仕様駆動・個人Webアプリ開発"}], "high_privilege": false}, {"no": 23, "category_no": 3, "category_name": "AIコーディングエージェント・CLI・補完サーバー", "listed_repo": "block/goose", "canonical_repo": "aaif-goose/goose", "renamed": true, "url": "https://github.com/aaif-goose/goose", "stars": 57996, "forks": 6823, "lang": "Rust", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-19", "latest_release": "v1.64.0", "verified_at": "2026-12-21", "summary": "ローカルモデルにも対応するデスクトップAIコーディングエージェント。", "idea": "ローカルモデル対応のデスクトップ相棒でオフライン個人開発", "tags": ["仕様駆動・コーディング", "ローカル無料"], "recipes": [], "high_privilege": false}, {"no": 24, "category_no": 3, "category_name": "AIコーディングエージェント・CLI・補完サーバー", "listed_repo": "OpenHands/OpenHands", "canonical_repo": "OpenHands/OpenHands", "renamed": false, "url": "https://github.com/OpenHands/OpenHands", "stars": 96033, "forks": 12923, "lang": "TypeScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v1.57.0", "verified_at": "2026-12-21", "summary": "リポジトリ編集やコマンド実行を担うオープンソースのエージェントプラットフォーム（CLI対応）。", "idea": "リポジトリ改修やテスト実行を丸投げできる自律開発プラットフォーム", "tags": ["仕様駆動・コーディング", "エージェント構築"], "recipes": [], "high_privilege": false}, {"no": 25, "category_no": 3, "category_name": "AIコーディングエージェント・CLI・補完サーバー", "listed_repo": "google-gemini/gemini-cli", "canonical_repo": "google-gemini/gemini-cli", "renamed": false, "url": "https://github.com/google-gemini/gemini-cli", "stars": 110163, "forks": 15200, "lang": "TypeScript", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v0.74.1", "verified_at": "2026-12-21", "summary": "ターミナル上でGeminiを直接利用できるGoogle公式オープンソースAIエージェント。", "idea": "無料枠も活用しつつターミナルからGeminiと対話開発", "tags": ["仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 26, "category_no": 3, "category_name": "AIコーディングエージェント・CLI・補完サーバー", "listed_repo": "openai/codex", "canonical_repo": "openai/codex", "renamed": false, "url": "https://github.com/openai/codex", "stars": 139512, "forks": 22093, "lang": "Rust", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "rust-v0.179.0", "verified_at": "2026-12-21", "summary": "OpenAIのコーディングエージェントCLI。共通規約の.agents/skillsに対応。", "idea": "共通.agents/skills規約対応の高速CLIエージェントで機能実装", "tags": ["仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 27, "category_no": 3, "category_name": "AIコーディングエージェント・CLI・補完サーバー", "listed_repo": "sst/opencode", "canonical_repo": "anomalyco/opencode", "renamed": true, "url": "https://github.com/anomalyco/opencode", "stars": 235060, "forks": 32366, "lang": "Rust", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v2.6.6", "verified_at": "2026-12-21", "summary": "ターミナル上でローカル／APIモデルと連携できるオープンソースAIコーディングエージェント。", "idea": "ローカルLLMもAPIも自在に切り替えられるMITターミナル開発環境", "tags": ["仕様駆動・コーディング", "ローカル無料"], "recipes": [{"id": 4, "title": "仕様駆動・個人Webアプリ開発"}], "high_privilege": false}, {"no": 28, "category_no": 3, "category_name": "AIコーディングエージェント・CLI・補完サーバー", "listed_repo": "voideditor/void", "canonical_repo": "voideditor/void", "renamed": false, "url": "https://github.com/voideditor/void", "stars": 28676, "forks": 2662, "lang": "JavaScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v0.2.50", "verified_at": "2026-12-21", "summary": "オープンソースAI IDE。ローカルモデルを含む任意モデル接続、スウォーム・レビューボット・マネージャエージェントによるチーム開発に対応。", "idea": "任意モデル接続＋レビューボット対応のオープンソースAI IDE環境", "tags": ["仕様駆動・コーディング", "ローカル無料"], "recipes": [], "high_privilege": false}, {"no": 29, "category_no": 3, "category_name": "AIコーディングエージェント・CLI・補完サーバー", "listed_repo": "oraios/serena", "canonical_repo": "oraios/serena", "renamed": false, "url": "https://github.com/oraios/serena", "stars": 32429, "forks": 2243, "lang": "Python", "spdx": "NOASSERTION", "license_note": "MIT (SolidLSP) / GPL-3.0-or-later (本体)", "license_status": "copyleft", "license_safe": false, "license_label": "MIT (SolidLSP) / GPL-3.0-or-later (本体)", "license_badge": "⚠️ コピーレフト (GPL混在)", "license_detail": "MIT (SolidLSP) / GPL-3.0-or-later (本体)", "pushed_at": "2026-12-21", "latest_release": "v2.1.0", "verified_at": "2026-12-21", "summary": "言語サーバー（LSP）経由のシンボル操作でコード編集を行うコーディングエージェント／MCPサーバー。", "idea": "LSPシンボル解析で大規模コードも安全にリファクタ・解読", "tags": ["コード解読・文書化", "仕様駆動・コーディング"], "recipes": [{"id": 6, "title": "コード考古学＆自動ドキュメント化セット"}], "high_privilege": false}, {"no": 30, "category_no": 3, "category_name": "AIコーディングエージェント・CLI・補完サーバー", "listed_repo": "openclaw/openclaw", "canonical_repo": "openclaw/openclaw", "renamed": false, "url": "https://github.com/openclaw/openclaw", "stars": 396574, "forks": 83250, "lang": "TypeScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v2026.12.17", "verified_at": "2026-12-21", "summary": "ブラウザやシステム、50超の外部連携を操作するパーソナルAIエージェント。高権限のためDockerやサンドボックス環境での実行が推奨されている。", "idea": "Docker隔離環境でブラウザ＆50超サービス連携の最強秘書を実験", "tags": ["自動化・ボット", "エージェント構築"], "recipes": [], "high_privilege": true}, {"no": 31, "category_no": 4, "category_name": "エージェントスキル・プラグイン・CLI連携", "listed_repo": "anthropics/skills", "canonical_repo": "anthropics/skills", "renamed": false, "url": "https://github.com/anthropics/skills", "stars": 210541, "forks": 24587, "lang": "Python", "spdx": "", "license_note": "ルートLICENSE未配置", "license_status": "nolicense", "license_safe": false, "license_label": "LICENSE未配置", "license_badge": "⚠️ LICENSE未配置", "license_detail": "ルートLICENSE未配置", "pushed_at": "2026-12-17", "latest_release": "", "verified_at": "2026-12-21", "summary": "Anthropic公式のAgent Skillsパブリックリポジトリ。定型手順やドキュメント作成スキル等を配布。", "idea": "ドキュメント作成や定型レビューの公式スキルを自分の作業に組込", "tags": ["仕様駆動・コーディング", "自動化・ボット"], "recipes": [], "high_privilege": false}, {"no": 32, "category_no": 4, "category_name": "エージェントスキル・プラグイン・CLI連携", "listed_repo": "obra/superpowers", "canonical_repo": "obra/superpowers", "renamed": false, "url": "https://github.com/obra/superpowers", "stars": 341794, "forks": 30289, "lang": "Shell", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-18", "latest_release": "v7.1.0", "verified_at": "2026-12-21", "summary": "ブレインストーミング→計画→TDD→実装→レビューの流れを自動化するClaude Codeプラグイン。", "idea": "ブレスト→計画→TDD→レビューを自動化する開発規律プラグイン", "tags": ["仕様駆動・コーディング", "品質テスト・監視"], "recipes": [], "high_privilege": false}, {"no": 33, "category_no": 4, "category_name": "エージェントスキル・プラグイン・CLI連携", "listed_repo": "thedotmack/claude-mem", "canonical_repo": "thedotmack/claude-mem", "renamed": false, "url": "https://github.com/thedotmack/claude-mem", "stars": 123719, "forks": 10904, "lang": "TypeScript", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v17.18.0", "verified_at": "2026-12-21", "summary": "セッション内の重要文脈を圧縮してベクトルDBへ保存し、次回セッションに自動注入する記憶管理プラグイン。", "idea": "過去の設計判断や好みを記憶して次回セッションへ引き継ぐ相棒化", "tags": ["自動化・ボット", "私設AI図書館・RAG"], "recipes": [{"id": 5, "title": "自分専用パーソナル秘書"}], "high_privilege": false}, {"no": 34, "category_no": 4, "category_name": "エージェントスキル・プラグイン・CLI連携", "listed_repo": "nextlevelbuilder/ui-ux-pro-max-skill", "canonical_repo": "nextlevelbuilder/ui-ux-pro-max-skill", "renamed": false, "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill", "stars": 166442, "forks": 17441, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v2.15.0", "verified_at": "2026-12-21", "summary": "バイブコーディング時に生成UIのデザイン品質を高めるClaude Codeスキル。", "idea": "個人Webアプリのデザイン品質をプロ水準に底上げするUI/UXスキル", "tags": ["Webアプリ・UI", "仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 35, "category_no": 4, "category_name": "エージェントスキル・プラグイン・CLI連携", "listed_repo": "kepano/obsidian-skills", "canonical_repo": "obsidianmd/obsidian-skills", "renamed": true, "url": "https://github.com/obsidianmd/obsidian-skills", "stars": 59521, "forks": 4128, "lang": "Shell", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-14", "latest_release": "1.2.4", "verified_at": "2026-12-21", "summary": "Obsidian CEO制作の、自身のナレッジベースをClaude Codeから参照・操作するスキル。", "idea": "自分のObsidianノート群と対話・自動整理する第二の脳エージェント", "tags": ["私設AI図書館・RAG", "自動化・ボット"], "recipes": [{"id": 5, "title": "自分専用パーソナル秘書"}], "high_privilege": false}, {"no": 36, "category_no": 4, "category_name": "エージェントスキル・プラグイン・CLI連携", "listed_repo": "agno-agi/agno-skills", "canonical_repo": "agno-agi/agno-skills", "renamed": false, "url": "https://github.com/agno-agi/agno-skills", "stars": 26, "forks": 10, "lang": "", "spdx": "", "license_note": "ルートLICENSE未配置", "license_status": "nolicense", "license_safe": false, "license_label": "LICENSE未配置", "license_badge": "⚠️ LICENSE未配置", "license_detail": "ルートLICENSE未配置", "pushed_at": "2026-10-08", "latest_release": "", "verified_at": "2026-12-21", "summary": "Claude Code向けにAgnoのAPI・120以上の内蔵ツール・40以上のモデルプロバイダ情報を提供する公式スキル。", "idea": "Agnoの120超ツール情報をAIに読ませて爆速エージェント開発", "tags": ["エージェント構築", "仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 37, "category_no": 4, "category_name": "エージェントスキル・プラグイン・CLI連携", "listed_repo": "proflead/codex-skills-library", "canonical_repo": "proflead/codex-skills-library", "renamed": false, "url": "https://github.com/proflead/codex-skills-library", "stars": 173, "forks": 36, "lang": "", "spdx": "", "license_note": "ルートLICENSE未配置", "license_status": "nolicense", "license_safe": false, "license_label": "LICENSE未配置", "license_badge": "⚠️ LICENSE未配置", "license_detail": "ルートLICENSE未配置", "pushed_at": "2026-07-29", "latest_release": "", "verified_at": "2026-12-21", "summary": "デバッグ、リファクタリング、テスト、セキュリティ点検など再利用可能なCodexスキル集。", "idea": "デバッグ・テスト・セキュリティ点検の再利用スキルをCodexに追加", "tags": ["仕様駆動・コーディング", "品質テスト・監視"], "recipes": [], "high_privilege": false}, {"no": 38, "category_no": 4, "category_name": "エージェントスキル・プラグイン・CLI連携", "listed_repo": "proflead/codex-agents-library", "canonical_repo": "proflead/codex-agents-library", "renamed": false, "url": "https://github.com/proflead/codex-agents-library", "stars": 75, "forks": 10, "lang": "Shell", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-07-29", "latest_release": "", "verified_at": "2026-12-21", "summary": "フロントエンド・バックエンド・テスト・DevOps等のカスタムCodexエージェント／サブエージェント集。", "idea": "フロント・バック・DevOps担当のサブエージェント編成テンプレート", "tags": ["エージェント構築", "仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 39, "category_no": 4, "category_name": "エージェントスキル・プラグイン・CLI連携", "listed_repo": "googleworkspace/cli", "canonical_repo": "googleworkspace/cli", "renamed": false, "url": "https://github.com/googleworkspace/cli", "stars": 32857, "forks": 2055, "lang": "Rust", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-15", "latest_release": "v0.22.5", "verified_at": "2026-12-21", "summary": "Gmail・Drive・Calendar・Sheets・Docs・Chatを操作できるGoogle公式CLI。92のAIエージェント用スキル同梱。", "idea": "Gmail・Calendar・Drive・Sheetsを横断操作する個人秘書CLI", "tags": ["自動化・ボット"], "recipes": [{"id": 5, "title": "自分専用パーソナル秘書"}], "high_privilege": false}, {"no": 40, "category_no": 4, "category_name": "エージェントスキル・プラグイン・CLI連携", "listed_repo": "Prat011/awesome-llm-skills", "canonical_repo": "Prat011/awesome-llm-skills", "renamed": false, "url": "https://github.com/Prat011/awesome-llm-skills", "stars": 1934, "forks": 475, "lang": "Python", "spdx": "", "license_note": "ルートLICENSE未配置", "license_status": "nolicense", "license_safe": false, "license_label": "LICENSE未配置", "license_badge": "⚠️ LICENSE未配置", "license_detail": "ルートLICENSE未配置", "pushed_at": "2026-07-14", "latest_release": "", "verified_at": "2026-12-21", "summary": "Claude Code、Codex、Gemini CLI等で使えるLLMスキルと手順のキュレーション集。", "idea": "Claude Code・Codex・Gemini CLIで使える実践スキルを逆引き収集", "tags": ["学習・ネタ探し", "仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 41, "category_no": 5, "category_name": "MCPサーバー・外部ツール連携", "listed_repo": "modelcontextprotocol/servers", "canonical_repo": "modelcontextprotocol/servers", "renamed": false, "url": "https://github.com/modelcontextprotocol/servers", "stars": 93067, "forks": 12096, "lang": "TypeScript", "spdx": "NOASSERTION", "license_note": "MIT→Apache-2.0移行中", "license_status": "safe", "license_safe": true, "license_label": "MIT→Apache-2.0移行中", "license_badge": "✅ MIT→Apache-2.0移行中", "license_detail": "MIT→Apache-2.0移行中", "pushed_at": "2026-12-21", "latest_release": "v2.9.0", "verified_at": "2026-12-21", "summary": "MCP公式リファレンス実装集（Everything、Fetch、Filesystem、Git、Memory、Sequential Thinking、Timeを収録）。", "idea": "Filesystem・Git・Memory・Fetchなど公式MCPでAIに安全な手足を付与", "tags": ["自動化・ボット", "仕様駆動・コーディング"], "recipes": [{"id": 5, "title": "自分専用パーソナル秘書"}], "high_privilege": false}, {"no": 42, "category_no": 5, "category_name": "MCPサーバー・外部ツール連携", "listed_repo": "microsoft/playwright-mcp", "canonical_repo": "microsoft/playwright-mcp", "renamed": false, "url": "https://github.com/microsoft/playwright-mcp", "stars": 41311, "forks": 3653, "lang": "TypeScript", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v0.0.88", "verified_at": "2026-12-21", "summary": "構造化アクセシビリティスナップショットでブラウザ操作を行うMicrosoft公式MCPサーバー。", "idea": "ブラウザ操作・画面確認・E2E自動テストをAIに任せる巡回係", "tags": ["自動化・ボット", "品質テスト・監視"], "recipes": [{"id": 7, "title": "24時間巡回テスト＆リサーチ係"}], "high_privilege": false}, {"no": 43, "category_no": 5, "category_name": "MCPサーバー・外部ツール連携", "listed_repo": "upstash/context7", "canonical_repo": "upstash/context7", "renamed": false, "url": "https://github.com/upstash/context7", "stars": 66780, "forks": 3426, "lang": "TypeScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "@upstash/context7-mcp@4.9.15", "verified_at": "2026-12-21", "summary": "ライブラリの最新ドキュメントとコード例をAIのコンテキストへ直接注入し、古いAPI生成を防ぐMCPサーバー＆CLI。", "idea": "最新ライブラリ公式ドキュメントを自動注入し古いAPI誤生成を撲滅", "tags": ["仕様駆動・コーディング", "Webアプリ・UI"], "recipes": [{"id": 4, "title": "仕様駆動・個人Webアプリ開発"}], "high_privilege": false}, {"no": 44, "category_no": 5, "category_name": "MCPサーバー・外部ツール連携", "listed_repo": "czlonkowski/n8n-mcp", "canonical_repo": "czlonkowski/n8n-mcp", "renamed": false, "url": "https://github.com/czlonkowski/n8n-mcp", "stars": 23436, "forks": 3686, "lang": "TypeScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v2.108.0", "verified_at": "2026-12-21", "summary": "自然言語からn8nワークフローを構築・操作できるMCPサーバー（1,396のn8nノード情報に対応）。", "idea": "自然言語でn8nワークフローを組み立てるノーコード自動化アシスタント", "tags": ["自動化・ボット"], "recipes": [], "high_privilege": false}, {"no": 45, "category_no": 5, "category_name": "MCPサーバー・外部ツール連携", "listed_repo": "composiohq/composio", "canonical_repo": "ComposioHQ/composio", "renamed": false, "url": "https://github.com/ComposioHQ/composio", "stars": 31701, "forks": 5055, "lang": "TypeScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "@composio/cli@0.6.9", "verified_at": "2026-12-21", "summary": "関数呼び出し経由でAIエージェントと外部サービスを接続するツール連携基盤。", "idea": "Slack・GitHub・Notionなど外部サービス連携エージェントを短時間実装", "tags": ["自動化・ボット", "エージェント構築"], "recipes": [], "high_privilege": false}, {"no": 46, "category_no": 5, "category_name": "MCPサーバー・外部ツール連携", "listed_repo": "punkpeye/awesome-mcp-servers", "canonical_repo": "punkpeye/awesome-mcp-servers", "renamed": false, "url": "https://github.com/punkpeye/awesome-mcp-servers", "stars": 99452, "forks": 23426, "lang": "", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-16", "latest_release": "", "verified_at": "2026-12-21", "summary": "各種MCPサーバーを横断的に探せる定番コレクション。", "idea": "作りたい連携に合うMCPサーバーを横断検索してツール箱を拡張", "tags": ["学習・ネタ探し", "自動化・ボット"], "recipes": [], "high_privilege": false}, {"no": 47, "category_no": 5, "category_name": "MCPサーバー・外部ツール連携", "listed_repo": "tolkonepiu/best-of-mcp-servers", "canonical_repo": "tolkonepiu/best-of-mcp-servers", "renamed": false, "url": "https://github.com/tolkonepiu/best-of-mcp-servers", "stars": 390, "forks": 783, "lang": "", "spdx": "CC-BY-SA-4.0", "license_note": "", "license_status": "copyleft", "license_safe": false, "license_label": "CC-BY-SA-4.0", "license_badge": "⚠️ コピーレフト (CC-BY-SA-4.0)", "license_detail": "CC-BY-SA-4.0", "pushed_at": "2026-12-21", "latest_release": "2026.12.16", "verified_at": "2026-12-21", "summary": "週次更新で37カテゴリ・690サーバーを整理したMCPランキングリスト。", "idea": "週次更新ランキングから現役で使えるMCPサーバーを素早く選定", "tags": ["学習・ネタ探し", "自動化・ボット"], "recipes": [], "high_privilege": false}, {"no": 48, "category_no": 6, "category_name": "コードベース理解・ドキュメント変換・Web取得", "listed_repo": "yamadashy/repomix", "canonical_repo": "yamadashy/repomix", "renamed": false, "url": "https://github.com/yamadashy/repomix", "stars": 30057, "forks": 1717, "lang": "TypeScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v1.19.0", "verified_at": "2026-12-21", "summary": "リポジトリ全体をLLMに渡し易い単一ファイルへパックするツール。", "idea": "リポジトリ丸ごと1ファイル化してAIに一発コード解説・設計レビュー依頼", "tags": ["コード解読・文書化"], "recipes": [{"id": 6, "title": "コード考古学＆自動ドキュメント化セット"}], "high_privilege": false}, {"no": 49, "category_no": 6, "category_name": "コードベース理解・ドキュメント変換・Web取得", "listed_repo": "abhigyanpatwari/GitNexus", "canonical_repo": "abhigyanpatwari/GitNexus", "renamed": false, "url": "https://github.com/abhigyanpatwari/GitNexus", "stars": 49260, "forks": 5496, "lang": "TypeScript", "spdx": "NOASSERTION", "license_note": "PolyForm-NC-1.0（非商用限定）", "license_status": "noncommercial", "license_safe": false, "license_label": "PolyForm-NC-1.0（非商用限定）", "license_badge": "⛔ 非商用限定", "license_detail": "PolyForm-NC-1.0（非商用限定）", "pushed_at": "2026-12-21", "latest_release": "v1.6.12", "verified_at": "2026-12-21", "summary": "コードベースの構造・依存関係をブラウザ上で知識グラフとして可視化するツール。※非商用ライセンス（PolyForm-NC-1.0）のため業務利用注意。", "idea": "複雑なコードの依存関係をブラウザ知識グラフで可視化（個人学習用）", "tags": ["コード解読・文書化"], "recipes": [{"id": 6, "title": "コード考古学＆自動ドキュメント化セット"}], "high_privilege": false}, {"no": 50, "category_no": 6, "category_name": "コードベース理解・ドキュメント変換・Web取得", "listed_repo": "microsoft/markitdown", "canonical_repo": "microsoft/markitdown", "renamed": false, "url": "https://github.com/microsoft/markitdown", "stars": 203348, "forks": 15631, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-14", "latest_release": "v0.1.10", "verified_at": "2026-12-21", "summary": "各種ファイルやOffice文書をMarkdown形式に変換するMicrosoft製Pythonツール。", "idea": "手元のPDF・Word・Excel・PPTを一括Markdown化してAI教材・辞書化", "tags": ["私設AI図書館・RAG", "コード解読・文書化", "ローカル無料"], "recipes": [{"id": 1, "title": "私設AI図書館"}], "high_privilege": false}, {"no": 51, "category_no": 6, "category_name": "コードベース理解・ドキュメント変換・Web取得", "listed_repo": "docling-project/docling", "canonical_repo": "docling-project/docling", "renamed": false, "url": "https://github.com/docling-project/docling", "stars": 72253, "forks": 5679, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v2.159.1", "verified_at": "2026-12-21", "summary": "PDF・DOCX・PPTX・XLSX・HTML・音声等をOCR・表解析付きでMarkdown/JSON変換するツール（MIT、MCPサーバー対応）。", "idea": "複雑な表やOCR付きPDFも高精度にMarkdown/JSON化する書庫パイプライン", "tags": ["私設AI図書館・RAG", "コード解読・文書化", "ローカル無料"], "recipes": [{"id": 1, "title": "私設AI図書館"}], "high_privilege": false}, {"no": 52, "category_no": 6, "category_name": "コードベース理解・ドキュメント変換・Web取得", "listed_repo": "unclecode/crawl4ai", "canonical_repo": "unclecode/crawl4ai", "renamed": false, "url": "https://github.com/unclecode/crawl4ai", "stars": 89266, "forks": 9356, "lang": "Python", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-18", "latest_release": "v0.9.6", "verified_at": "2026-12-21", "summary": "WebサイトをLLMへそのまま渡せるクリーンなMarkdownへ変換するクローラー。", "idea": "好きなニュースサイト・技術ブログを綺麗なMarkdownで自動巡回収集", "tags": ["自動化・ボット", "私設AI図書館・RAG"], "recipes": [{"id": 2, "title": "自分専用マイ新聞ボット"}], "high_privilege": false}, {"no": 53, "category_no": 6, "category_name": "コードベース理解・ドキュメント変換・Web取得", "listed_repo": "firecrawl/firecrawl", "canonical_repo": "firecrawl/firecrawl", "renamed": false, "url": "https://github.com/firecrawl/firecrawl", "stars": 222704, "forks": 11615, "lang": "TypeScript", "spdx": "AGPL-3.0", "license_note": "", "license_status": "copyleft", "license_safe": false, "license_label": "AGPL-3.0", "license_badge": "⚠️ コピーレフト (AGPL-3.0)", "license_detail": "AGPL-3.0", "pushed_at": "2026-12-21", "latest_release": "v2.11.0", "verified_at": "2026-12-21", "summary": "Web検索・スクレイピング・ブラウザ操作・構造化データ抽出を提供する知識基盤（CLI・MCP・セルフホスト対応）。", "idea": "検索＋スクレイピング＋構造化抽出で競合・価格・新着リサーチ自動化", "tags": ["自動化・ボット"], "recipes": [{"id": 7, "title": "24時間巡回テスト＆リサーチ係"}], "high_privilege": false}, {"no": 54, "category_no": 6, "category_name": "コードベース理解・ドキュメント変換・Web取得", "listed_repo": "browser-use/browser-use", "canonical_repo": "browser-use/browser-use", "renamed": false, "url": "https://github.com/browser-use/browser-use", "stars": 124059, "forks": 13933, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "1.0.12", "verified_at": "2026-12-21", "summary": "AIエージェントがWebサイトを操作・探索するためのブラウザインフラ。", "idea": "Webフォーム入力や複数サイト比較を自律ブラウザエージェントに委託", "tags": ["自動化・ボット", "エージェント構築"], "recipes": [{"id": 7, "title": "24時間巡回テスト＆リサーチ係"}], "high_privilege": false}, {"no": 55, "category_no": 7, "category_name": "AIエージェントフレームワーク", "listed_repo": "langchain-ai/langchain", "canonical_repo": "langchain-ai/langchain", "renamed": false, "url": "https://github.com/langchain-ai/langchain", "stars": 151037, "forks": 25358, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "langchain-core==1.9.6", "verified_at": "2026-12-21", "summary": "連携先が非常に多いLLMアプリ開発の定番ライブラリ。2026年11月時点で1.5系、Python 3.11以上必須。", "idea": "豊富な連携エコシステムで自分だけの汎用LLMアプリ基盤を組み立て", "tags": ["エージェント構築", "私設AI図書館・RAG"], "recipes": [], "high_privilege": false}, {"no": 56, "category_no": 7, "category_name": "AIエージェントフレームワーク", "listed_repo": "langchain-ai/langgraph", "canonical_repo": "langchain-ai/langgraph", "renamed": false, "url": "https://github.com/langchain-ai/langgraph", "stars": 46609, "forks": 8139, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "1.3.5", "verified_at": "2026-12-21", "summary": "分岐・ループ・人の承認（interrupt）・チェックポイント再開に強いグラフ型制御基盤（2026年11月時点で1.2系）。", "idea": "人間の承認(interrupt)や分岐ループを含む堅牢なワークフロー構築", "tags": ["エージェント構築", "自動化・ボット"], "recipes": [], "high_privilege": false}, {"no": 57, "category_no": 7, "category_name": "AIエージェントフレームワーク", "listed_repo": "crewAIInc/crewAI", "canonical_repo": "crewAIInc/crewAI", "renamed": false, "url": "https://github.com/crewAIInc/crewAI", "stars": 62105, "forks": 9607, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "1.15.54", "verified_at": "2026-12-21", "summary": "Agent・Task・Crewの3要素で役割分担型マルチエージェントを手軽に組めるPythonフレームワーク。", "idea": "リサーチャー・ライター・編集者の3人組「ひとり編集部」をPython実装", "tags": ["エージェント構築", "自動化・ボット"], "recipes": [{"id": 8, "title": "ひとり編集部・マルチエージェント"}], "high_privilege": false}, {"no": 58, "category_no": 7, "category_name": "AIエージェントフレームワーク", "listed_repo": "microsoft/agent-framework", "canonical_repo": "microsoft/agent-framework", "renamed": false, "url": "https://github.com/microsoft/agent-framework", "stars": 447, "forks": 2716, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "python-1.29.0", "verified_at": "2026-12-21", "summary": "AutoGenとSemantic Kernelを統合したMicrosoftの後継基盤（Python・.NET対応、2026年4月1.0 GA、DevUI・OpenTelemetry同梱）。", "idea": "DevUIとOpenTelemetry同梱のMicrosoft統合基盤でモダンエージェント開発", "tags": ["エージェント構築", "品質テスト・監視"], "recipes": [], "high_privilege": false}, {"no": 59, "category_no": 7, "category_name": "AIエージェントフレームワーク", "listed_repo": "openai/openai-agents-python", "canonical_repo": "openai/openai-agents-python", "renamed": false, "url": "https://github.com/openai/openai-agents-python", "stars": 31461, "forks": 5297, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v0.29.0", "verified_at": "2026-12-21", "summary": "Handoffs・MCP・Guardrails・Tracing・音声リアルタイム実行を備えた軽量マルチエージェントSDK。", "idea": "Handoffs・Guardrails・音声対応の軽量マルチエージェントアプリ制作", "tags": ["エージェント構築"], "recipes": [{"id": 8, "title": "ひとり編集部・マルチエージェント"}], "high_privilege": false}, {"no": 60, "category_no": 7, "category_name": "AIエージェントフレームワーク", "listed_repo": "google/adk-python", "canonical_repo": "google/adk-python", "renamed": false, "url": "https://github.com/google/adk-python", "stars": 22771, "forks": 4597, "lang": "Python", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v2.17.1", "verified_at": "2026-12-21", "summary": "コードファーストのPythonエージェント開発キット。内蔵Web開発UI（adk web）、評価、Docker/Cloud Runデプロイに対応。", "idea": "内蔵Web UI(adk web)で動きを確認しながら作れるGoogle製エージェント", "tags": ["エージェント構築", "Webアプリ・UI"], "recipes": [{"id": 8, "title": "ひとり編集部・マルチエージェント"}], "high_privilege": false}, {"no": 61, "category_no": 7, "category_name": "AIエージェントフレームワーク", "listed_repo": "pydantic/pydantic-ai", "canonical_repo": "pydantic/pydantic-ai", "renamed": false, "url": "https://github.com/pydantic/pydantic-ai", "stars": 21855, "forks": 3546, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v2.83.0", "verified_at": "2026-12-21", "summary": "型安全でテストしやすい設計を重視するPythonエージェントフレームワーク（MIT）。", "idea": "型安全＋テストしやすい構造化出力エージェントで壊れないアプリ構築", "tags": ["エージェント構築", "品質テスト・監視"], "recipes": [{"id": 8, "title": "ひとり編集部・マルチエージェント"}], "high_privilege": false}, {"no": 62, "category_no": 7, "category_name": "AIエージェントフレームワーク", "listed_repo": "mastra-ai/mastra", "canonical_repo": "mastra-ai/mastra", "renamed": false, "url": "https://github.com/mastra-ai/mastra", "stars": 30325, "forks": 3255, "lang": "TypeScript", "spdx": "NOASSERTION", "license_note": "Apache-2.0 + ee/配下別ライセンス", "license_status": "custom", "license_safe": false, "license_label": "Apache-2.0 + ee/配下別ライセンス", "license_badge": "⚠️ 独自・混在条件", "license_detail": "Apache-2.0 + ee/配下別ライセンス", "pushed_at": "2026-12-21", "latest_release": "@mastra/core@1.91.0", "verified_at": "2026-12-21", "summary": "TypeScriptでAIエージェント・ワークフローを構築するためのフレームワーク。", "idea": "TypeScript派がNext.js等と組み合わせて作るAIワークフローWebアプリ", "tags": ["エージェント構築", "Webアプリ・UI"], "recipes": [], "high_privilege": false}, {"no": 63, "category_no": 7, "category_name": "AIエージェントフレームワーク", "listed_repo": "huggingface/smolagents", "canonical_repo": "huggingface/smolagents", "renamed": false, "url": "https://github.com/huggingface/smolagents", "stars": 30936, "forks": 3387, "lang": "Python", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v1.26.1", "verified_at": "2026-12-21", "summary": "最小限のコードでエージェントロジックを書けるHugging Face製の軽量フレームワーク。", "idea": "最小限のPythonコードで週末に動く軽量ツール実行エージェント自作", "tags": ["エージェント構築", "学習・ネタ探し"], "recipes": [], "high_privilege": false}, {"no": 64, "category_no": 7, "category_name": "AIエージェントフレームワーク", "listed_repo": "agno-agi/agno", "canonical_repo": "agno-agi/agno", "renamed": false, "url": "https://github.com/agno-agi/agno", "stars": 43575, "forks": 6483, "lang": "Python", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v3.3.5", "verified_at": "2026-12-21", "summary": "Python SDK・AgentOS・Super Agent・Control Planeを備えたプロアクティブエージェント基盤（Apache 2.0）。", "idea": "高速起動・メモリ内蔵のプロアクティブ個人エージェント基盤を構築", "tags": ["エージェント構築"], "recipes": [], "high_privilege": false}, {"no": 65, "category_no": 7, "category_name": "AIエージェントフレームワーク", "listed_repo": "deepset-ai/haystack", "canonical_repo": "deepset-ai/haystack", "renamed": false, "url": "https://github.com/deepset-ai/haystack", "stars": 27296, "forks": 3629, "lang": "Python", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v3.6.0", "verified_at": "2026-12-21", "summary": "RAG・ルーティング・メモリを明示的に設計できるPythonオーケストレーション基盤（Apache-2.0、HayhooksでAPI/MCP公開可）。", "idea": "検索・ルーティング・RAGパイプラインを透明に設計する検索アプリ", "tags": ["私設AI図書館・RAG", "エージェント構築"], "recipes": [], "high_privilege": false}, {"no": 66, "category_no": 8, "category_name": "ローカルLLM・推論基盤・チャットUI", "listed_repo": "ollama/ollama", "canonical_repo": "ollama/ollama", "renamed": false, "url": "https://github.com/ollama/ollama", "stars": 190966, "forks": 19780, "lang": "Go", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v0.40.25", "verified_at": "2026-12-21", "summary": "DeepSeek・Qwen・Gemma等のオープンモデルをローカル実行できるGo製ランナー。OpenAI互換REST API提供、各種CLI連携対応。", "idea": "完全無料・オフラインでQwen/Gemma/DeepSeekをPC上で動かす母艦", "tags": ["ローカル無料", "私設AI図書館・RAG"], "recipes": [{"id": 1, "title": "私設AI図書館"}, {"id": 10, "title": "ローカルAI工房"}], "high_privilege": false}, {"no": 67, "category_no": 8, "category_name": "ローカルLLM・推論基盤・チャットUI", "listed_repo": "open-webui/open-webui", "canonical_repo": "open-webui/open-webui", "renamed": false, "url": "https://github.com/open-webui/open-webui", "stars": 161668, "forks": 23452, "lang": "Svelte", "spdx": "NOASSERTION", "license_note": "Open WebUI License（独自制限あり）", "license_status": "custom", "license_safe": false, "license_label": "Open WebUI License（独自制限あり）", "license_badge": "⚠️ 独自・混在条件", "license_detail": "Open WebUI License（独自制限あり）", "pushed_at": "2026-12-21", "latest_release": "v0.14.3", "verified_at": "2026-12-21", "summary": "Ollama等と組み合わせてブラウザからChatGPT風UI・RAG・ユーザー管理を利用できるWebアプリ（2026年11月時点v0.13.5）。", "idea": "自宅PCにChatGPT風Web画面＋文書RAG＋複数モデル切替環境を設置", "tags": ["ローカル無料", "私設AI図書館・RAG", "Webアプリ・UI"], "recipes": [{"id": 10, "title": "ローカルAI工房"}], "high_privilege": false}, {"no": 68, "category_no": 8, "category_name": "ローカルLLM・推論基盤・チャットUI", "listed_repo": "ggml-org/llama.cpp", "canonical_repo": "ggml-org/llama.cpp", "renamed": false, "url": "https://github.com/ggml-org/llama.cpp", "stars": 140109, "forks": 27569, "lang": "C++", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v1.2.0", "verified_at": "2026-12-21", "summary": "GGUF形式でCPU環境でも動作可能なC/C++製LLM・MLLM推論エンジン。OpenAI互換サーバー内蔵。", "idea": "GPUなしCPU環境でもGGUFモデルを軽快に動かす超軽量ローカル推論", "tags": ["ローカル無料"], "recipes": [{"id": 10, "title": "ローカルAI工房"}], "high_privilege": false}, {"no": 69, "category_no": 8, "category_name": "ローカルLLM・推論基盤・チャットUI", "listed_repo": "vllm-project/vllm", "canonical_repo": "vllm-project/vllm", "renamed": false, "url": "https://github.com/vllm-project/vllm", "stars": 99283, "forks": 26577, "lang": "Python", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v0.35.0", "verified_at": "2026-12-21", "summary": "PagedAttention採用の高スループット推論エンジン（CUDA等GPU向け、OpenAI/Anthropic互換API対応）。", "idea": "手元のGPU環境で高速APIサーバーを立てて複数アプリから並列利用", "tags": ["ローカル無料"], "recipes": [], "high_privilege": false}, {"no": 70, "category_no": 8, "category_name": "ローカルLLM・推論基盤・チャットUI", "listed_repo": "Mintplex-Labs/anything-llm", "canonical_repo": "Mintplex-Labs/anything-llm", "renamed": false, "url": "https://github.com/Mintplex-Labs/anything-llm", "stars": 69474, "forks": 7903, "lang": "JavaScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v1.21.0", "verified_at": "2026-12-21", "summary": "デスクトップ＆Docker対応のオールインワンローカルAIアプリ。Ollama等と連携し、RAG・エージェント・カスタム文書チャットを手軽に構築可能。", "idea": "ドラッグ＆ドロップでPDFやメモを放り込むだけの「私設AI図書館」", "tags": ["ローカル無料", "私設AI図書館・RAG"], "recipes": [{"id": 1, "title": "私設AI図書館"}], "high_privilege": false}, {"no": 71, "category_no": 8, "category_name": "ローカルLLM・推論基盤・チャットUI", "listed_repo": "unslothai/unsloth", "canonical_repo": "unslothai/unsloth", "renamed": false, "url": "https://github.com/unslothai/unsloth", "stars": 84886, "forks": 7952, "lang": "Python", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v0.1.940-beta", "verified_at": "2026-12-21", "summary": "ローカル環境でのLLM推論・ファインチューニングを高速・省メモリ化する定番ツール。GGUFやMLX形式でのローカル実行・カスタムモデル作成に対応。", "idea": "自分の口調・専門知識を学習させたオリジナルモデルを省メモリで育成", "tags": ["ローカル無料"], "recipes": [{"id": 10, "title": "ローカルAI工房"}], "high_privilege": false}, {"no": 72, "category_no": 9, "category_name": "RAG・メモリ・ベクトルデータベース", "listed_repo": "run-llama/llama_index", "canonical_repo": "run-llama/llama_index", "renamed": false, "url": "https://github.com/run-llama/llama_index", "stars": 53323, "forks": 8875, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v0.14.26", "verified_at": "2026-12-21", "summary": "300超の連携パッケージを持つドキュメント処理・RAG・エージェント向けデータフレームワーク。", "idea": "大量の読書メモ・技術資料を構造化検索するパーソナル知識アプリ", "tags": ["私設AI図書館・RAG"], "recipes": [{"id": 9, "title": "成長する相棒チャットアプリ"}], "high_privilege": false}, {"no": 73, "category_no": 9, "category_name": "RAG・メモリ・ベクトルデータベース", "listed_repo": "infiniflow/ragflow", "canonical_repo": "infiniflow/ragflow", "renamed": false, "url": "https://github.com/infiniflow/ragflow", "stars": 95763, "forks": 11665, "lang": "Go", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v1.1.0", "verified_at": "2026-12-21", "summary": "エージェントネイティブなデータベース／コンテキスト基盤へ拡張されたRAGエンジン。", "idea": "深いドキュメント解析付きの本格個人・チーム向けRAG検索基盤", "tags": ["私設AI図書館・RAG", "ローカル無料"], "recipes": [], "high_privilege": false}, {"no": 74, "category_no": 9, "category_name": "RAG・メモリ・ベクトルデータベース", "listed_repo": "mem0ai/mem0", "canonical_repo": "mem0ai/mem0", "renamed": false, "url": "https://github.com/mem0ai/mem0", "stars": 70802, "forks": 8487, "lang": "Python", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-16", "latest_release": "ts-v3.3.1", "verified_at": "2026-12-21", "summary": "AIエージェント・アプリ向けに永続的な記憶層（Memory Layer）を提供する基盤。", "idea": "過去の会話・好み・目標を記憶して育つ「相棒・推しチャット」構築", "tags": ["私設AI図書館・RAG", "エージェント構築"], "recipes": [{"id": 9, "title": "成長する相棒チャットアプリ"}], "high_privilege": false}, {"no": 75, "category_no": 9, "category_name": "RAG・メモリ・ベクトルデータベース", "listed_repo": "chroma-core/chroma", "canonical_repo": "chroma-core/chroma", "renamed": false, "url": "https://github.com/chroma-core/chroma", "stars": 29928, "forks": 2684, "lang": "Rust", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-18", "latest_release": "1.5.9", "verified_at": "2026-12-21", "summary": "Python/JSから数行で検証できるApache-2.0のベクトルDB。ローカル永続化・サーバーモード・Cloudに対応。", "idea": "Python/JS数行でローカル永続化できる最小構成のベクトル検索DB", "tags": ["私設AI図書館・RAG", "ローカル無料"], "recipes": [{"id": 9, "title": "成長する相棒チャットアプリ"}], "high_privilege": false}, {"no": 76, "category_no": 9, "category_name": "RAG・メモリ・ベクトルデータベース", "listed_repo": "qdrant/qdrant", "canonical_repo": "qdrant/qdrant", "renamed": false, "url": "https://github.com/qdrant/qdrant", "stars": 36128, "forks": 2941, "lang": "Rust", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v1.21.0", "verified_at": "2026-12-21", "summary": "Rust製のベクトル検索エンジン（Apache-2.0）。Docker 1本でセルフホストでき、ハイブリッド検索やメタデータフィルタに対応。", "idea": "Docker 1本でハイブリッド検索・メタデータ絞り込み対応の高速記憶庫", "tags": ["私設AI図書館・RAG", "ローカル無料"], "recipes": [{"id": 9, "title": "成長する相棒チャットアプリ"}], "high_privilege": false}, {"no": 77, "category_no": 9, "category_name": "RAG・メモリ・ベクトルデータベース", "listed_repo": "weaviate/weaviate", "canonical_repo": "weaviate/weaviate", "renamed": false, "url": "https://github.com/weaviate/weaviate", "stars": 17005, "forks": 1457, "lang": "Go", "spdx": "NOASSERTION", "license_note": "BSD-3-Clause / Weaviate License混在", "license_status": "custom", "license_safe": false, "license_label": "BSD-3-Clause / Weaviate License混在", "license_badge": "⚠️ 独自・混在条件", "license_detail": "BSD-3-Clause / Weaviate License混在", "pushed_at": "2026-12-21", "latest_release": "v1.41.3", "verified_at": "2026-12-21", "summary": "ベクトル検索とBM25キーワード検索を組み合わせられるGo製ベクトルDB（一部商用機能あり、BSD 3-Clause中心）。", "idea": "キーワード検索(BM25)と意味検索を組み合わせた高精度ノート検索", "tags": ["私設AI図書館・RAG"], "recipes": [], "high_privilege": false}, {"no": 78, "category_no": 9, "category_name": "RAG・メモリ・ベクトルデータベース", "listed_repo": "milvus-io/milvus", "canonical_repo": "milvus-io/milvus", "renamed": false, "url": "https://github.com/milvus-io/milvus", "stars": 46923, "forks": 4380, "lang": "Go", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v3.0.8", "verified_at": "2026-12-21", "summary": "大規模・分散運用を前提としたクラウドネイティブ・ベクトルDB（Apache-2.0、2026年7月にMilvus 3.0公開）。", "idea": "数十万件規模の資料・ログにも対応できる本格クラウドネイティブ検索基盤", "tags": ["私設AI図書館・RAG"], "recipes": [], "high_privilege": false}, {"no": 79, "category_no": 10, "category_name": "ノーコード／ローコード自動化・AI UI生成", "listed_repo": "langgenius/dify", "canonical_repo": "langgenius/dify", "renamed": false, "url": "https://github.com/langgenius/dify", "stars": 163475, "forks": 25919, "lang": "Python", "spdx": "NOASSERTION", "license_note": "Modified Apache-2.0（追加条件あり）", "license_status": "custom", "license_safe": false, "license_label": "Modified Apache-2.0（追加条件あり）", "license_badge": "⚠️ 独自・混在条件", "license_detail": "Modified Apache-2.0（追加条件あり）", "pushed_at": "2026-12-21", "latest_release": "1.21.0", "verified_at": "2026-12-21", "summary": "AIワークフロー・RAG・エージェント・モデル管理・可観測性を一体化したビジュアル開発基盤。", "idea": "画面上のブロック接続だけでチャットボット・要約・RAGアプリを週末公開", "tags": ["自動化・ボット", "Webアプリ・UI", "私設AI図書館・RAG"], "recipes": [{"id": 2, "title": "自分専用マイ新聞ボット"}], "high_privilege": false}, {"no": 80, "category_no": 10, "category_name": "ノーコード／ローコード自動化・AI UI生成", "listed_repo": "n8n-io/n8n", "canonical_repo": "n8n-io/n8n", "renamed": false, "url": "https://github.com/n8n-io/n8n", "stars": 214873, "forks": 61914, "lang": "TypeScript", "spdx": "NOASSERTION", "license_note": "Fair-code / Sustainable Use License（main以外非許諾注記）", "license_status": "custom", "license_safe": false, "license_label": "Fair-code / Sustainable Use License（main以外非許諾注記）", "license_badge": "⚠️ 独自・混在条件", "license_detail": "Fair-code / Sustainable Use License（main以外非許諾注記）", "pushed_at": "2026-12-21", "latest_release": "n8n@3.6.8", "verified_at": "2026-12-21", "summary": "400以上の連携とLangChain統合AIノードを持つセルフホスト可能なワークフロー自動化基盤（Fair-code）。", "idea": "毎朝のRSS・ニュース要約をSlack/LINE/Discordへ自動配信する新聞ボット", "tags": ["自動化・ボット"], "recipes": [{"id": 2, "title": "自分専用マイ新聞ボット"}], "high_privilege": false}, {"no": 81, "category_no": 10, "category_name": "ノーコード／ローコード自動化・AI UI生成", "listed_repo": "simstudioai/sim", "canonical_repo": "simstudioai/sim", "renamed": false, "url": "https://github.com/simstudioai/sim", "stars": 30339, "forks": 3963, "lang": "TypeScript", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v0.9.87", "verified_at": "2026-12-21", "summary": "業務ワークフローをビジュアルにAIエージェント化できるオープンソース基盤。280以上の外部連携に対応し、バックグラウンドエージェントを構築可能。", "idea": "Apache-2.0で安心！280超連携のビジュアルAIエージェント自動化基盤", "tags": ["自動化・ボット", "エージェント構築"], "recipes": [{"id": 2, "title": "自分専用マイ新聞ボット"}], "high_privilege": false}, {"no": 82, "category_no": 10, "category_name": "ノーコード／ローコード自動化・AI UI生成", "listed_repo": "langflow-ai/langflow", "canonical_repo": "langflow-ai/langflow", "renamed": false, "url": "https://github.com/langflow-ai/langflow", "stars": 157414, "forks": 10530, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v1.14.1", "verified_at": "2026-12-21", "summary": "ドラッグ＆ドロップでLLM・エージェントアプリを構築できるPython製UIツール（MIT）。", "idea": "MITライセンスでドラッグ＆ドロップしながらLLMフローを視覚的に実験", "tags": ["自動化・ボット", "エージェント構築"], "recipes": [], "high_privilege": false}, {"no": 83, "category_no": 10, "category_name": "ノーコード／ローコード自動化・AI UI生成", "listed_repo": "stackblitz-labs/bolt.diy", "canonical_repo": "stackblitz-labs/bolt.diy", "renamed": false, "url": "https://github.com/stackblitz-labs/bolt.diy", "stars": 20232, "forks": 10639, "lang": "TypeScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-04", "latest_release": "v1.0.3", "verified_at": "2026-12-21", "summary": "プロンプトごとにLLM（Ollama含む）を選べるオープンソース版Bolt（MIT）。ブラウザ上でWebアプリを生成・編集可。", "idea": "ブラウザ上でOllamaやAPIを選びつつ1時間で動くWebアプリ試作", "tags": ["Webアプリ・UI", "ローカル無料"], "recipes": [{"id": 3, "title": "1時間プロトタイプ工房"}], "high_privilege": false}, {"no": 84, "category_no": 10, "category_name": "ノーコード／ローコード自動化・AI UI生成", "listed_repo": "abi/screenshot-to-code", "canonical_repo": "abi/screenshot-to-code", "renamed": false, "url": "https://github.com/abi/screenshot-to-code", "stars": 81880, "forks": 10011, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-11-15", "latest_release": "", "verified_at": "2026-12-21", "summary": "スクショ・Figma・画面録画をHTML/Tailwind・React・Vue等のコードへ変換するツール。", "idea": "手描きラフや参考スクショからHTML/Tailwind/React画面を一瞬で生成", "tags": ["Webアプリ・UI"], "recipes": [{"id": 3, "title": "1時間プロトタイプ工房"}], "high_privilege": false}, {"no": 85, "category_no": 10, "category_name": "ノーコード／ローコード自動化・AI UI生成", "listed_repo": "JCodesMore/ai-website-cloner-template", "canonical_repo": "JCodesMore/ai-website-cloner-template", "renamed": false, "url": "https://github.com/JCodesMore/ai-website-cloner-template", "stars": 41384, "forks": 6074, "lang": "TypeScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v0.6.2", "verified_at": "2026-12-21", "summary": "URL指定でChrome MCP検査・仕様書生成・並列ビルドを行いWebサイトを再現するテンプレート。", "idea": "参考サイトの構成を仕様書化してモダンWebテンプレートを高速再現", "tags": ["Webアプリ・UI", "仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 86, "category_no": 11, "category_name": "評価・観測（LLMOps／AgentOps）・ゲートウェイ", "listed_repo": "langfuse/langfuse", "canonical_repo": "langfuse/langfuse", "renamed": false, "url": "https://github.com/langfuse/langfuse", "stars": 38889, "forks": 4512, "lang": "TypeScript", "spdx": "NOASSERTION", "license_note": "MIT + ee/・web/src/ee/等商用ライセンス", "license_status": "custom", "license_safe": false, "license_label": "MIT + ee/・web/src/ee/等商用ライセンス", "license_badge": "⚠️ 独自・混在条件", "license_detail": "MIT + ee/・web/src/ee/等商用ライセンス", "pushed_at": "2026-12-21", "latest_release": "v4.101.0", "verified_at": "2026-12-21", "summary": "LLMアプリのトレース・観測・評価を行う定番オープンソース基盤。", "idea": "自分のAIアプリの実行ログ・応答時間・トークン費用をグラフ可視化", "tags": ["品質テスト・監視"], "recipes": [{"id": 11, "title": "品質テスト＆コスト監視基盤"}], "high_privilege": false}, {"no": 87, "category_no": 11, "category_name": "評価・観測（LLMOps／AgentOps）・ゲートウェイ", "listed_repo": "promptfoo/promptfoo", "canonical_repo": "promptfoo/promptfoo", "renamed": false, "url": "https://github.com/promptfoo/promptfoo", "stars": 28698, "forks": 3093, "lang": "TypeScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "0.128.0", "verified_at": "2026-12-21", "summary": "プロンプトやAIエージェントの出力品質を検証する評価ツール。", "idea": "プロンプト修正で回答が劣化していないか自動回帰テストする安全網", "tags": ["品質テスト・監視"], "recipes": [{"id": 11, "title": "品質テスト＆コスト監視基盤"}], "high_privilege": false}, {"no": 88, "category_no": 11, "category_name": "評価・観測（LLMOps／AgentOps）・ゲートウェイ", "listed_repo": "confident-ai/deepeval", "canonical_repo": "confident-ai/deepeval", "renamed": false, "url": "https://github.com/confident-ai/deepeval", "stars": 20380, "forks": 2491, "lang": "Python", "spdx": "Apache-2.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "Apache-2.0", "license_badge": "✅ Apache-2.0", "license_detail": "Apache-2.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "python-v4.2.4", "verified_at": "2026-12-21", "summary": "CLIから導入できるLLM評価フレームワーク。Confident AI連携で本番トレース監視も可能。", "idea": "pytest感覚でRAGの正確性やハルシネーションを自動採点する評価基盤", "tags": ["品質テスト・監視"], "recipes": [], "high_privilege": false}, {"no": 89, "category_no": 11, "category_name": "評価・観測（LLMOps／AgentOps）・ゲートウェイ", "listed_repo": "BerriAI/litellm", "canonical_repo": "BerriAI/litellm", "renamed": false, "url": "https://github.com/BerriAI/litellm", "stars": 65464, "forks": 14270, "lang": "Python", "spdx": "NOASSERTION", "license_note": "MIT + litellm/enterprise/商用ライセンス", "license_status": "custom", "license_safe": false, "license_label": "MIT + litellm/enterprise/商用ライセンス", "license_badge": "⚠️ 独自・混在条件", "license_detail": "MIT + litellm/enterprise/商用ライセンス", "pushed_at": "2026-12-21", "latest_release": "v1.114.2", "verified_at": "2026-12-21", "summary": "複数のLLMプロバイダを統一的に呼び出すためのゲートウェイ／プロキシ基盤。", "idea": "OpenAI/Claude/Gemini/Ollamaを1窓口に統一し予算上限を管理", "tags": ["品質テスト・監視", "ローカル無料"], "recipes": [{"id": 11, "title": "品質テスト＆コスト監視基盤"}], "high_privilege": false}, {"no": 90, "category_no": 11, "category_name": "評価・観測（LLMOps／AgentOps）・ゲートウェイ", "listed_repo": "Portkey-AI/gateway", "canonical_repo": "Portkey-AI/gateway", "renamed": false, "url": "https://github.com/Portkey-AI/gateway", "stars": 13539, "forks": 1449, "lang": "TypeScript", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-11-20", "latest_release": "v1.15.2", "verified_at": "2026-12-21", "summary": "ガードレール統合型の高速AIゲートウェイ。1,600以上のモデルへの統一ルーティング・フォールバック・観測機能を提供（日本語READMEあり）。", "idea": "ガードレール・フォールバック・コスト監視付きの高速AIゲートウェイ", "tags": ["品質テスト・監視"], "recipes": [{"id": 11, "title": "品質テスト＆コスト監視基盤"}], "high_privilege": false}, {"no": 91, "category_no": 12, "category_name": "最新トレンドを追うための「Awesome」ディレクトリ", "listed_repo": "awesome-vibe-coding/awesome-vibe-coding", "canonical_repo": "awesome-vibe-coding/awesome-vibe-coding", "renamed": false, "url": "https://github.com/awesome-vibe-coding/awesome-vibe-coding", "stars": 917, "forks": 387, "lang": "HTML", "spdx": "CC0-1.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "CC0-1.0", "license_badge": "✅ CC0-1.0", "license_detail": "CC0-1.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-08-13", "latest_release": "", "verified_at": "2026-12-21", "summary": "バイブコーディング向けのツール・リファレンスまとめ。", "idea": "バイブコーディング関連ツール・実践知見をまとめて俯瞰する入口", "tags": ["学習・ネタ探し", "Webアプリ・UI"], "recipes": [], "high_privilege": false}, {"no": 92, "category_no": 12, "category_name": "最新トレンドを追うための「Awesome」ディレクトリ", "listed_repo": "jamesmurdza/awesome-ai-devtools", "canonical_repo": "jamesmurdza/awesome-ai-devtools", "renamed": false, "url": "https://github.com/jamesmurdza/awesome-ai-devtools", "stars": 4009, "forks": 1568, "lang": "", "spdx": "CC0-1.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "CC0-1.0", "license_badge": "✅ CC0-1.0", "license_detail": "CC0-1.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "", "verified_at": "2026-12-21", "summary": "AI搭載のソフトウェア開発ツール・コーディング支援ツールを横断整理したキュレーションディレクトリ。", "idea": "最新のAI開発ツールをカテゴリ横断で比較・探索する定番レーダー", "tags": ["学習・ネタ探し"], "recipes": [{"id": 12, "title": "AI開発トレンドレーダー"}], "high_privilege": false}, {"no": 93, "category_no": 12, "category_name": "最新トレンドを追うための「Awesome」ディレクトリ", "listed_repo": "hesreallyhim/awesome-claude-code", "canonical_repo": "hesreallyhim/awesome-claude-code", "renamed": false, "url": "https://github.com/hesreallyhim/awesome-claude-code", "stars": 60484, "forks": 5112, "lang": "Python", "spdx": "NOASSERTION", "license_note": "CC-BY-NC-ND-4.0（非商用・改変禁止）", "license_status": "noncommercial", "license_safe": false, "license_label": "CC-BY-NC-ND-4.0（非商用・改変禁止）", "license_badge": "⛔ 非商用限定", "license_detail": "CC-BY-NC-ND-4.0（非商用・改変禁止）", "pushed_at": "2026-12-21", "latest_release": "", "verified_at": "2026-12-21", "summary": "Claude Code向けのエージェント・スキル・コマンド・プラグイン・フック・ルールの包括的リスト。", "idea": "Claude Code向けフック・スキル・コマンドの実戦レシピ集（個人学習用）", "tags": ["学習・ネタ探し", "仕様駆動・コーディング"], "recipes": [], "high_privilege": false}, {"no": 94, "category_no": 12, "category_name": "最新トレンドを追うための「Awesome」ディレクトリ", "listed_repo": "subinium/awesome-claude-code", "canonical_repo": "subinium/awesome-claude-code", "renamed": false, "url": "https://github.com/subinium/awesome-claude-code", "stars": 130, "forks": 101, "lang": "", "spdx": "", "license_note": "ルートLICENSE未配置", "license_status": "nolicense", "license_safe": false, "license_label": "LICENSE未配置", "license_badge": "⚠️ LICENSE未配置", "license_detail": "ルートLICENSE未配置", "pushed_at": "2026-04-25", "latest_release": "", "verified_at": "2026-12-21", "summary": "1,000スター以上のAIコーディング関連ツール・スキル・MCPサーバーを厳選したリスト。", "idea": "1,000スター以上の実績あるAIコーディング関連ツールだけを厳選チェック", "tags": ["学習・ネタ探し"], "recipes": [], "high_privilege": false}, {"no": 95, "category_no": 12, "category_name": "最新トレンドを追うための「Awesome」ディレクトリ", "listed_repo": "Arindam200/awesome-ai-apps", "canonical_repo": "Arindam200/awesome-ai-apps", "renamed": false, "url": "https://github.com/Arindam200/awesome-ai-apps", "stars": 17336, "forks": 1976, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "", "verified_at": "2026-12-21", "summary": "5分で試せる入門スターターから本番マルチエージェントまで、実際に動作する155のLLM・RAG・エージェント実装集。", "idea": "5分で試せる入門から本番級まで155本の動くAIアプリから週末ネタ発見", "tags": ["学習・ネタ探し", "Webアプリ・UI"], "recipes": [{"id": 12, "title": "AI開発トレンドレーダー"}], "high_privilege": false}, {"no": 96, "category_no": 12, "category_name": "最新トレンドを追うための「Awesome」ディレクトリ", "listed_repo": "aloth/awesome-ai-agents", "canonical_repo": "aloth/awesome-ai-agents", "renamed": false, "url": "https://github.com/aloth/awesome-ai-agents", "stars": 127, "forks": 184, "lang": "Python", "spdx": "CC0-1.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "CC0-1.0", "license_badge": "✅ CC0-1.0", "license_detail": "CC0-1.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-21", "latest_release": "v2026.12", "verified_at": "2026-12-21", "summary": "マルチエージェントやパーソナルAIエージェントを含むエコシステム一覧。", "idea": "パーソナルAI＆マルチエージェントの最新エコシステムを定点観測", "tags": ["学習・ネタ探し", "エージェント構築"], "recipes": [], "high_privilege": false}, {"no": 97, "category_no": 12, "category_name": "最新トレンドを追うための「Awesome」ディレクトリ", "listed_repo": "e2b-dev/awesome-ai-agents", "canonical_repo": "e2b-dev/awesome-ai-agents", "renamed": false, "url": "https://github.com/e2b-dev/awesome-ai-agents", "stars": 31433, "forks": 4189, "lang": "", "spdx": "NOASSERTION", "license_note": "CC-BY-NC-SA-4.0（非商用・継承）", "license_status": "noncommercial", "license_safe": false, "license_label": "CC-BY-NC-SA-4.0（非商用・継承）", "license_badge": "⛔ 非商用限定", "license_detail": "CC-BY-NC-SA-4.0（非商用・継承）", "pushed_at": "2026-12-05", "latest_release": "v1.6", "verified_at": "2026-12-21", "summary": "自律型AIエージェントおよびフレームワークのキュレーションリスト。", "idea": "自律型エージェントのフレームワーク系譜と事例を学ぶリスト（個人学習用）", "tags": ["学習・ネタ探し", "エージェント構築"], "recipes": [], "high_privilege": false}, {"no": 98, "category_no": 12, "category_name": "最新トレンドを追うための「Awesome」ディレクトリ", "listed_repo": "hannibal046/awesome-llm", "canonical_repo": "Hannibal046/Awesome-LLM", "renamed": false, "url": "https://github.com/Hannibal046/Awesome-LLM", "stars": 27569, "forks": 2826, "lang": "", "spdx": "CC0-1.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "CC0-1.0", "license_badge": "✅ CC0-1.0", "license_detail": "CC0-1.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2025-07-31", "latest_release": "", "verified_at": "2026-12-21", "summary": "LLM論文・学習/推論フレームワーク・チュートリアル・ベンチマーク集。", "idea": "論文・学習フレームワーク・ベンチマークを深掘りする基礎リファレンス", "tags": ["学習・ネタ探し"], "recipes": [], "high_privilege": false}, {"no": 99, "category_no": 12, "category_name": "最新トレンドを追うための「Awesome」ディレクトリ", "listed_repo": "ashishpatel26/500-AI-Agents-Projects", "canonical_repo": "ashishpatel26/500-AI-Agents-Projects", "renamed": false, "url": "https://github.com/ashishpatel26/500-AI-Agents-Projects", "stars": 41422, "forks": 7413, "lang": "Python", "spdx": "MIT", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "MIT", "license_badge": "✅ MIT", "license_detail": "MIT（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-11-24", "latest_release": "", "verified_at": "2026-12-21", "summary": "業界別・ユースケース別に500以上のAIエージェント活用事例と実装リポジトリを体系化したキュレーション集。", "idea": "業界別・用途別の500事例から「自分の趣味に刺さる1本」を逆引き", "tags": ["学習・ネタ探し", "エージェント構築"], "recipes": [{"id": 12, "title": "AI開発トレンドレーダー"}], "high_privilege": false}, {"no": 100, "category_no": 12, "category_name": "最新トレンドを追うための「Awesome」ディレクトリ", "listed_repo": "steven2358/awesome-generative-ai", "canonical_repo": "steven2358/awesome-generative-ai", "renamed": false, "url": "https://github.com/steven2358/awesome-generative-ai", "stars": 12909, "forks": 2915, "lang": "", "spdx": "CC0-1.0", "license_note": "", "license_status": "safe", "license_safe": true, "license_label": "CC0-1.0", "license_badge": "✅ CC0-1.0", "license_detail": "CC0-1.0（商用・個人利用ともに扱いやすい標準ライセンス）", "pushed_at": "2026-12-19", "latest_release": "", "verified_at": "2026-12-21", "summary": "最新の生成AIプロジェクト・ツール・UI・オープンソース基盤を幅広く網羅した定番キュレーションディレクトリ。", "idea": "生成AIの最新UI・基盤・プロジェクトを幅広く追う週末トレンド定点観測", "tags": ["学習・ネタ探し"], "recipes": [], "high_privilege": false}];
+  const RECIPES = [{"id": 1, "stage": 1, "stage_label": "Stage 1：一般読者〜超入門", "title": "私設AI図書館", "subtitle": "手元のPDF・読書メモ・仕事資料が答えてくれる自分専用書庫", "icon": "📚", "skill": "一般読者・入門", "time": "2時間", "cost": "完全無料・ローカル可", "vision": "溜め込んだ技術書PDF、読書ノート、旅行のしおり、資格勉強のまとめをフォルダに入れるだけ。「あの本で見た〇〇の考え方、どこに書いてあったっけ？」と聞くだけで、出典ページ付きで即答してくれるオフライン図書館が自宅PCに誕生します。", "before": "毎回ChatGPTにPDFをアップロードし直し、会話が変わると忘れてしまう。社外秘や個人メモをクラウドに上げるのも不安。", "after": "手元のPC内で完全完結（API課金ゼロ）。資料を追加するほど賢くなる「自分だけの知識の書斎」としてずっと使い続けられる。", "repos": [66, 70, 50, 51], "steps": ["Ollama（No.66）をインストールし、日本語に強い軽量モデルを1つローカル起動する", "AnythingLLM（No.70）のデスクトップ版を入れ、Ollamaを接続して「読書メモ用ワークスペース」を作る", "PDFやWord資料をMarkItDown（No.50）またはDocling（No.51）でMarkdown変換し、ドラッグ＆ドロップして質問してみる"], "caution": "紹介4リポジトリはすべてMITライセンス＆ローカル完結可能。表が多いPDFやスキャン文書はOCR対応のDocling（No.51）を使うと精度が上がります。"}, {"id": 2, "stage": 1, "stage_label": "Stage 1：一般読者〜超入門", "title": "自分専用マイ新聞ボット", "subtitle": "毎朝8時に届く、推し・技術・趣味ニュースの自動要約ダイジェスト", "icon": "🗞️", "skill": "一般読者・入門", "time": "半日", "cost": "無料枠あり", "vision": "お気に入りの技術ブログ、推しの最新情報、気になるお店の限定メニューなど、巡回したいURLを登録しておくだけ。毎朝コーヒーを淹れる頃に、3行要約＋元リンク付きの「自分専用・朝刊」がDiscordやSlack、LINEに届きます。", "before": "毎日SNSやニュースサイトをダラダラ巡回して30分消える。AIにURLを貼って要約させる手作業も3日で飽きる。", "after": "定時トリガーで自動巡回→クリーン抽出→自分好みの切り口で要約→通知まで全自動。朝のインプットが3分に凝縮される。", "repos": [80, 81, 52, 79], "steps": ["まず巡回したい情報源（RSSやブログURL）を3つだけ選び、どんな切り口で要約してほしいか決める", "n8n（No.80）またはApache-2.0で自由度の高いSim（No.81）をローカル/Dockerで起動し、定時トリガー→取得→要約→通知の4ノードを繋ぐ", "HTMLのノイズが多いサイトはCrawl4AI（No.52）で綺麗なMarkdownにしてから要約ノードへ渡す（対話型にしたい場合はDify No.79）"], "caution": "n8n（No.80）はFair-codeライセンス、Dify（No.79）はModified Apache-2.0。完全OSSで商用展開も視野に入れるならSim（No.81・Apache-2.0）が安心です。巡回先サイトの利用規約・robots.txtも確認しましょう。"}, {"id": 3, "stage": 1, "stage_label": "Stage 1：一般読者〜超入門", "title": "1時間プロトタイプ工房", "subtitle": "手描きラフやスクショから「実際に動く自分用Webツール」を爆速試作", "icon": "🎨", "skill": "一般読者・入門", "time": "2時間", "cost": "無料枠あり", "vision": "紙に描いた「割り勘計算機」「積読管理ボード」「筋トレタイマー」のラフ絵をスマホで撮って渡すだけ。ダサい量産AIデザインを脱出し、見た目が心地よく本当に毎日開きたくなる自分専用ミニWebアプリを1〜2時間で形にできます。", "before": "「〇〇アプリを作って」と1行プロンプトでポン出し→紫ネオンのテンプレ画面＆ボタンが動かないコードが出てきて挫折。", "after": "ラフ画像＋DESIGN.mdで「見た目と使い勝手」を先に固定し、対話しながら動く試作品へ一気に仕上げられる。", "repos": [83, 84, 18], "steps": ["紙のノートに「欲しい画面1枚」のラフを描き、design.md（No.18）を参考に色・雰囲気のルールを5行で決める", "screenshot-to-code（No.84）でラフ画像からHTML/Tailwindの骨格を生成し、手元ブラウザで見た目を確認する", "bolt.diy（No.83）で保存機能（localStorage）やボタン動作を追加し、自分用ツールとして完成させる"], "caution": "紹介3リポジトリはMIT / Apache-2.0で安心。既存サイトをそのまま複製して公開するのは著作権侵害になるため、参考はレイアウト構成や自作ラフに留めましょう。"}, {"id": 4, "stage": 2, "stage_label": "Stage 2：脱AIポン出し・週末開発", "title": "仕様駆動・個人Webアプリ開発", "subtitle": "途中でコードが崩壊しない！設計図と最新ドキュメントで育てる開発", "icon": "📐", "skill": "脱AIポン出し", "time": "週末2日", "cost": "無料枠あり", "vision": "「機能追加を頼んだら別の画面が壊れた…」というAIポン出し最大の壁を突破！仕様書（Spec）→タスクリスト→最新API確認→実装の型を手に入れ、翌週もその翌月も安心して機能を足していける「育つ個人Webアプリ」を作ります。", "before": "ノリでチャットし続けてファイルがスパゲッティ化。古いバージョンのライブラリ構文をAIが幻覚生成してエラー地獄に陥る。", "after": "spec-kit / cc-sddで仕様を明文化し、Context7で最新ドキュメントを注入。AIが「迷わず・壊さず」着実に実装してくれる。", "repos": [12, 15, 22, 27, 43], "steps": ["spec-kit（No.12）または日本語README付きのcc-sdd（No.15）で、作りたいアプリの要件・画面・データ構造をMarkdown仕様書にする", "Cline（No.22・IDE派）またはopencode（No.27・ターミナル派）にContext7 MCP（No.43）を接続し、最新ドキュメント参照を有効化する", "タスクを1機能ずつ小さく切って実装→動作確認→Gitコミットを繰り返し、週末2日でMVP（最小実用版）を完成させる"], "caution": "すべてMIT / Apache-2.0。なお旧来の `gsd-build/get-shit-done` はアーカイブ済みのため、タスク分割系を追加したい場合は正式後継の `open-gsd/gsd-core`（No.20）を選びましょう。"}, {"id": 5, "stage": 2, "stage_label": "Stage 2：脱AIポン出し・週末開発", "title": "自分専用パーソナル秘書", "subtitle": "Obsidian・Googleカレンダー・Gmailを横断して朝晩を支える相棒", "icon": "🗂️", "skill": "脱AIポン出し", "time": "半日", "cost": "無料枠あり", "vision": "「今日の予定と未返信メールを確認して、Obsidianのデイリーノートに優先タスク3つをまとめて」と一言頼むだけ。自分のメモ習慣や過去の判断基準を覚えた秘書が、毎朝の段取りと週次振り返りを静かに支えてくれます。", "before": "メール・予定・メモを手動でコピペしてAIに貼り付け。セッションが変わるたびに自分の好みや前提を毎回説明し直すハメに。", "after": "公式CLIとスキル、記憶プラグインを連携。AIが直接ツールを安全に呼び出し、前回の文脈を引き継いだまま秘書業務をこなす。", "repos": [35, 39, 33, 41], "steps": ["Obsidian Vaultに対してobsidian-skills（No.35）を導入し、既存ノートの検索とデイリーノート作成を試す", "Google公式CLI（No.39）とMCP公式サーバー（No.41）を接続し、まずは「読み取り専用」でカレンダー予定の要約を動かす", "claude-mem（No.33）を組み込み、自分の作業スタイルや進行中プロジェクトの文脈を次回セッションへ自動引き継ぎさせる"], "caution": "メール送信やカレンダー変更などの「書き込み操作」は最初から自動化せず、必ず読み取り・下書き作成＋人間の確認ステップを挟むのが安全です（MCP最小権限の原則）。"}, {"id": 6, "stage": 2, "stage_label": "Stage 2：脱AIポン出し・週末開発", "title": "コード考古学＆自動ドキュメント化セット", "subtitle": "他人のOSSも3ヶ月前の自作コードも3分で解読し、地図を作る", "icon": "🧭", "skill": "脱AIポン出し", "time": "2時間", "cost": "完全無料・ローカル可", "vision": "「GitHubで見つけた面白そうなOSS、中身が読めない…」「昔AIと作ったアプリ、どこを直せばいいか忘れた」を一瞬で解決。コード全体の要約パック＋依存関係の知識グラフ可視化＋シンボル検索で、誰でも読解のプロに近づけます。", "before": "ファイルを手当たり次第に開いて迷子になる。AIに1ファイルずつ貼っても全体構造が伝わらず見当違いの修正案が返る。", "after": "リポジトリ全体の構造図とデータフローを数分で把握し、「この関数を変えるとどこに影響するか」を根拠付きで理解して安全に改造できる。", "repos": [48, 49, 29], "steps": ["Repomix（No.48）で対象リポジトリを単一テキストにパックし、AIに「全体の構成図とエントリーポイント」を解説させる", "個人学習リポジトリならGitNexus（No.49）をブラウザで開き、関数やモジュールの依存関係を知識グラフとして視覚的に探索する", "実際のコード改修へ進む段階ではSerena（No.29）のLSPシンボル操作を使い、参照箇所を漏れなく追って安全に編集する"], "caution": "【ライセンス要注意】GitNexus（No.49）は PolyForm-NC-1.0（非商用限定）のため業務・商用利用不可！Serena（No.29）本体は GPL-3.0-or-later 混在のため再配布条件を確認してください。Repomix（No.48）はMITです。"}, {"id": 7, "stage": 2, "stage_label": "Stage 2：脱AIポン出し・週末開発", "title": "24時間巡回テスト＆リサーチ係", "subtitle": "ブラウザ操作・UI崩れチェック・価格＆在庫リサーチをAIに任せる", "icon": "🔎", "skill": "脱AIポン出し", "time": "半日", "cost": "API従量", "vision": "自作Webアプリのボタンを押しまくって「スマホ幅で崩れていないか」「保存後にエラーが出ないか」を自動点検したり、複数の旅行サイト・パーツショップから条件に合う商品情報を表にまとめてくれたりする頼もしい巡回係を作ります。", "before": "画面を直すたびに毎回手動でクリック確認して見落とし発生。比較リサーチもタブを20個開いて疲弊する。", "after": "アクセシビリティ構造を認識するブラウザMCPやエージェントが、人間に代わって操作・検証・構造化データ収集まで実行してくれる。", "repos": [42, 54, 53], "steps": ["Playwright MCP（No.42）を自分のコーディングエージェントに接続し、自作ローカルWebアプリの画面遷移＆スクショ点検を自動化する", "複数ページをまたぐ探索タスクはbrowser-use（No.54）で実行手順をテストし、構造化レポートを出力させる", "Web検索＋構造化抽出をAPI/MCPで組み込む場合はFirecrawl（No.53）を使い、結果をJSON/Markdownで保存する"], "caution": "【ライセンス＆マナー注意】Firecrawl（No.53）は AGPL-3.0（ネットワーク提供時のソース公開義務に注意）。外部サイトの自動巡回は必ず利用規約・robots.txtを守り、認証情報や決済画面は自動化対象外にしましょう。"}, {"id": 8, "stage": 2, "stage_label": "Stage 2：脱AIポン出し・週末開発", "title": "ひとり編集部・マルチエージェント", "subtitle": "調査・構成・執筆・ファクトチェックを複数AIに役割分担させる", "icon": "✍️", "skill": "脱AIポン出し", "time": "週末2日", "cost": "API従量", "vision": "1つのプロンプトに全部詰め込むのを卒業！『リサーチ担当』『構成・下書き担当』『ツッコミ＆校正担当』の3人に役割を分けて連携させることで、note記事の下調べ、技術ブログ、旅行プラン比較表などの品質が劇的に安定します。", "before": "1回の長いプロンプトで「調べて書いて校正して」と頼むと、浅い一般論・事実誤認・トーンのブレが一気に混ざる。", "after": "役割・ツール・出力形式（型）を分離したマルチエージェント編成により、検証済みの下書きが再現性高く出来上がる。", "repos": [57, 59, 61, 60], "steps": ["まず3役割（調査・執筆・校正）の入出力を紙に書き出し、各担当が返すJSON/Markdown形式を決める", "手軽に役割分担を試すならCrewAI（No.57）またはOpenAI Agents SDK（No.59）、型安全・テスト重視ならPydanticAI（No.61）やGoogle ADK（No.60・adk web付き）を選ぶ", "「校正担当がNGを出したら1回だけ書き直す」ループ上限を設定し、暴走とAPI課金を防ぎながら実行する"], "caution": "紹介4リポジトリはすべてMIT / Apache-2.0で安心！マルチエージェントは無限ループでトークンを消費しやすいため、最大ターン数（max_turns）と予算上限を必ず設定しましょう。"}, {"id": 9, "stage": 3, "stage_label": "Stage 3：趣味プロダクトへ仕上げる", "title": "成長する相棒チャットアプリ", "subtitle": "前回の会話・好み・目標を覚えて寄り添う、自分だけの学習＆推し相棒", "icon": "🌱", "skill": "趣味プロダクト", "time": "週末2日", "cost": "無料枠あり", "vision": "「先週つまずいた英語の文法、復習する？」「この前の読書感想と繋がる視点だね！」と、時間とともに自分を理解してくれる相棒アプリを自作。記憶層とベクトルDBを組み合わせることで、単発チャットとは別次元の愛着が湧く作品になります。", "before": "毎回「はじめまして」状態のチャットボット。会話履歴を全部プロンプトに詰め込むとすぐ上限に達してコストも跳ね上がる。", "after": "長期記憶（Mem0）と知識検索（Chroma / Qdrant / LlamaIndex）を分離し、必要な記憶だけを賢く思い出して対話できる。", "repos": [74, 75, 76, 72], "steps": ["最小構成ならChroma（No.75）、ハイブリッド検索やDocker運用ならQdrant（No.76）をローカルに立てる", "Mem0（No.74）を記憶層として組み込み、会話から「ユーザーの好み・目標・最近の出来事」を自動抽出・保存する", "LlamaIndex（No.72）で過去のメモや教材とも横断検索できるようにし、シンプルなWebチャットUIから対話してみる"], "caution": "紹介4リポジトリはすべてMIT / Apache-2.0で商用・公開も安心。個人情報を記憶に保存する場合は、ローカルDB保存または暗号化・削除機能（記憶リセットボタン）を用意すると快適です。"}, {"id": 10, "stage": 3, "stage_label": "Stage 3：趣味プロダクトへ仕上げる", "title": "ローカルAI工房", "subtitle": "自分のPCで好みの口調・専門知識モデルを育てて動かす秘密基地", "icon": "🛠️", "skill": "趣味プロダクト", "time": "週末2日", "cost": "完全無料・ローカル可", "vision": "自分の過去ブログの文体、好きなゲームの攻略用語、専門分野のQ&Aペアを少し学習させて、世界に1つだけのカスタムモデルを育成！GGUF形式に変換して手元のチャットUIから動かした瞬間、「AIを使う側」から「育てる側」へ世界が変わります。", "before": "毎回長いシステムプロンプトで口調や専門用語を指示しても、会話が長くなるとすぐ元の優等生AI口調に戻ってしまう。", "after": "Unslothで省メモリにLoRA学習し、llama.cpp / OllamaでGGUF化。自分好みの振る舞いが染み込んだ専用モデルを手元で動かせる。", "repos": [71, 68, 67, 66], "steps": ["自分の文章やQ&A例を50〜200件ほどJSONL形式で用意する（最初は小さなデータセットでOK）", "Unsloth（No.71）の公式ノートブック（Google Colab無料GPUまたは自宅GPU）で軽量モデルをファインチューニングし、GGUF形式で書き出す", "llama.cpp（No.68）またはOllama（No.66）にモデルを登録し、Open WebUI（No.67）のブラウザ画面からオリジナルモデルと対話する"], "caution": "【ライセンス注意】Open WebUI（No.67）は独自条件付きの Open WebUI License です（個人利用は快適ですが、再配布・商用ブランディング変更等は条件確認必須）。完全MIT派はAnythingLLM（No.70）も代替候補です。"}, {"id": 11, "stage": 3, "stage_label": "Stage 3：趣味プロダクトへ仕上げる", "title": "品質テスト＆コスト監視基盤", "subtitle": "「プロンプトを直したら壊れた」「API請求が怖い」を根絶する安全網", "icon": "🛡️", "skill": "趣味プロダクト", "time": "半日", "cost": "無料枠あり", "vision": "せっかく作った趣味アプリを友人にも使ってもらいたい、長く運用したい——そんな時に必須の「計器盤」を導入。プロンプト変更時の自動テスト、応答の可視化トレース、複数モデルの一元ルーティングと予算ガードを半日で装備できます。", "before": "プロンプトを1行直したせいで別ケースが崩壊しても気づけない。どの処理でいくらAPI代が消えているかも分からず怖い。", "after": "テストケースで変更前に品質を自動検証し、トレース画面で応答速度・コストを一目把握。モデル切替や上限停止も自在になる。", "repos": [87, 86, 90, 89], "steps": ["Promptfoo（No.87）で「絶対に外したくない入力と期待結果」を10件YAMLに書き、モデルやプロンプト変更を自動採点する", "Portkey Gateway（No.90・MIT/日本語READMEあり）またはLiteLLM（No.89）を挟み、複数モデル切替とフォールバック・予算上限を設定する", "Langfuse（No.86）をDockerで起動し、アプリの実行トレース・トークン消費・エラー率をダッシュボードで見える化する"], "caution": "【ライセンス補足】Promptfoo（No.87）とPortkey Gateway（No.90）は純粋MIT。Langfuse（No.86）とLiteLLM（No.89）はMITコア＋enterprise/ee配下に商用ライセンスが混在するため、セルフホスト時はOSS範囲を意識しましょう。"}, {"id": 12, "stage": 3, "stage_label": "Stage 3：趣味プロダクトへ仕上げる", "title": "AI開発トレンドレーダー", "subtitle": "週末ネタが枯れない！古い情報を避けて学び続ける自分専用マップ", "icon": "📡", "skill": "一般読者・入門", "time": "2時間", "cost": "完全無料・ローカル可", "vision": "AI開発の世界は3ヶ月で景色が変わるからこそ、「動く作例集」と「公式コース」と「現役ツール図鑑」を自分のブックマーク基地に統合。毎週末15分眺めるだけで「次はこれを作ってみよう！」というワクワクと確かな基礎力が手に入ります。", "before": "SNSのバズ投稿に振り回され、実はアーカイブ済みの古いツールを何時間もかけて動かそうとして消耗してしまう。", "after": "公式カリキュラムで軸足を作りつつ、155本・500事例の実装コレクションから現役ツールだけを拾い上げて週末制作を回せる。", "repos": [10, 95, 99, 92], "steps": ["ai-agents-for-beginners（No.10）の目次を眺め、今の自分に足りない基礎レッスンを2つ選んでブックマークする", "awesome-ai-apps（No.95・155実装）と500-AI-Agents-Projects（No.99）から「自分の趣味・日常に刺さる作例」を3本メモする", "awesome-ai-devtools（No.92）で最新ツールの動きを月1回チェックし、GitHub上で最終更新日・Archived表示・LICENSEを確認する習慣をつける"], "caution": "紹介4リポジトリはMIT / CC0-1.0で安心！なおAwesome系の中には非商用ライセンス（No.93・No.97）やLICENSE未配置（No.94）もあるため、本ツールの「全100リポジトリ逆引きタブ」で事前確認すると確実です。"}];
+  const CATEGORIES = [{"no": 1, "name": "基礎学習・入門ロードマップ・公式教材"}, {"no": 2, "name": "プロンプト・仕様駆動開発（SDD）・ルール集"}, {"no": 3, "name": "AIコーディングエージェント・CLI・補完サーバー"}, {"no": 4, "name": "エージェントスキル・プラグイン・CLI連携"}, {"no": 5, "name": "MCPサーバー・外部ツール連携"}, {"no": 6, "name": "コードベース理解・ドキュメント変換・Web取得"}, {"no": 7, "name": "AIエージェントフレームワーク"}, {"no": 8, "name": "ローカルLLM・推論基盤・チャットUI"}, {"no": 9, "name": "RAG・メモリ・ベクトルデータベース"}, {"no": 10, "name": "ノーコード／ローコード自動化・AI UI生成"}, {"no": 11, "name": "評価・観測（LLMOps／AgentOps）・ゲートウェイ"}, {"no": 12, "name": "最新トレンドを追うための「Awesome」ディレクトリ"}];
+
+  const STAGE_META = {
+    1: {
+      cls: "stage-1",
+      title: "Stage 1：週末半日・コードほぼゼロで「動いた！」を味わう",
+      desc: "一般読者〜超入門向け。まずは手元で動く喜びを体験する3レシピ"
+    },
+    2: {
+      cls: "stage-2",
+      title: "Stage 2：「AIポン出し」卒業！仕様とツールで育てる趣味開発",
+      desc: "駆け出しエンジニア向け。設計図・手足・役割分担で壊れない開発へ脱皮する5レシピ"
+    },
+    3: {
+      cls: "stage-3",
+      title: "Stage 3：趣味から「自分の作品」へ仕上げる一歩先の仕組み",
+      desc: "趣味プロダクト向け。記憶・独自モデル・品質監視・学び直しルートを揃える4レシピ"
+    }
+  };
+
+  const BUILD_TAGS = [
+    "すべて",
+    "私設AI図書館・RAG",
+    "自動化・ボット",
+    "Webアプリ・UI",
+    "仕様駆動・コーディング",
+    "ローカル無料",
+    "エージェント構築",
+    "コード解読・文書化",
+    "品質テスト・監視",
+    "学習・ネタ探し"
+  ];
+
+  const REPO_BY_NO = new Map(REPOS.map(r => [r.no, r]));
+
+  const STORAGE_BOOKMARKS = "wpf_bookmarks_v1";
+  const STORAGE_CHECKS = "wpf_checks_v1";
+
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      return JSON.parse(raw);
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {
+      // Ignore storage quota / private mode errors gracefully
+    }
+  }
+
+  const state = {
+    activeTab: "recipes",
+    recipeFilters: {
+      skill: "all",
+      time: "all",
+      cost: "all",
+      query: "",
+      bookmarkedOnly: false
+    },
+    repoFilters: {
+      query: "",
+      category: "all",
+      license: "all",
+      tag: "すべて",
+      sort: "no-asc"
+    },
+    bookmarks: new Set(loadJSON(STORAGE_BOOKMARKS, [])),
+    checks: loadJSON(STORAGE_CHECKS, {}),
+    lastGachaId: null,
+    focusRepoNo: null
+  };
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatStars(n) {
+    if (n >= 10000) return (n / 1000).toFixed(1) + "k";
+    return n.toLocaleString("ja-JP");
+  }
+
+  function licenseClass(status) {
+    switch (status) {
+      case "safe": return "lic-safe";
+      case "noncommercial": return "lic-noncommercial";
+      case "copyleft": return "lic-copyleft";
+      case "custom": return "lic-custom";
+      default: return "lic-nolicense";
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+
+  function getRecipeCheckedCount(recipeId) {
+    const arr = state.checks[String(recipeId)] || [];
+    return arr.filter(Boolean).length;
+  }
+
+  function isStepChecked(recipeId, stepIdx) {
+    const arr = state.checks[String(recipeId)] || [];
+    return Boolean(arr[stepIdx]);
+  }
+
+  function toggleStep(recipeId, stepIdx) {
+    const key = String(recipeId);
+    const arr = Array.isArray(state.checks[key]) ? state.checks[key].slice() : [false, false, false];
+    arr[stepIdx] = !arr[stepIdx];
+    state.checks[key] = arr;
+    saveJSON(STORAGE_CHECKS, state.checks);
+    updateGlobalCounters();
+    renderRecipes();
+    if (state.activeTab === "plan") renderPlan();
+    const done = arr.filter(Boolean).length;
+    if (done === 3) {
+      const rec = RECIPES.find(r => r.id === recipeId);
+      showToast("🎉 「" + (rec ? rec.title : "レシピ") + "」3ステップ達成！");
+    }
+  }
+
+  function toggleBookmark(recipeId) {
+    if (state.bookmarks.has(recipeId)) {
+      state.bookmarks.delete(recipeId);
+      showToast("週末の選択から外しました");
+    } else {
+      state.bookmarks.add(recipeId);
+      const rec = RECIPES.find(r => r.id === recipeId);
+      showToast("⭐ 「" + (rec ? rec.title : "レシピ") + "」を週末の1本に選びました！");
+    }
+    saveJSON(STORAGE_BOOKMARKS, Array.from(state.bookmarks));
+    updateGlobalCounters();
+    renderRecipes();
+    if (state.activeTab === "plan") renderPlan();
+  }
+
+  function updateGlobalCounters() {
+    const bCount = state.bookmarks.size;
+    document.getElementById("headerBookmarkCount").textContent = String(bCount);
+    document.getElementById("tabPlanCount").textContent = String(bCount);
+  }
+
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      const active = btn.dataset.tab === tabName;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    document.querySelectorAll(".tab-panel").forEach(p => {
+      p.classList.toggle("active", p.id === "panel-" + tabName);
+    });
+    if (tabName === "plan") renderPlan();
+    if (tabName === "repos") renderRepos();
+    if (tabName === "recipes") renderRecipes();
+  }
+
+  function jumpToRepo(repoNo) {
+    state.repoFilters.query = "";
+    state.repoFilters.category = "all";
+    state.repoFilters.license = "all";
+    state.repoFilters.tag = "すべて";
+    state.repoFilters.sort = "no-asc";
+    state.focusRepoNo = repoNo;
+    syncRepoControlUI();
+    switchTab("repos");
+    setTimeout(() => {
+      const el = document.getElementById("repo-card-" + repoNo);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("focus-highlight");
+        setTimeout(() => el.classList.remove("focus-highlight"), 2400);
+      }
+    }, 60);
+  }
+
+  function jumpToRecipe(recipeId) {
+    state.recipeFilters.skill = "all";
+    state.recipeFilters.time = "all";
+    state.recipeFilters.cost = "all";
+    state.recipeFilters.query = "";
+    state.recipeFilters.bookmarkedOnly = false;
+    syncRecipeControlUI();
+    switchTab("recipes");
+    setTimeout(() => {
+      const el = document.getElementById("recipe-card-" + recipeId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("highlight-pulse");
+        setTimeout(() => el.classList.remove("highlight-pulse"), 2000);
+      }
+    }, 60);
+  }
+
+  function buildRecipeCardHTML(rec, idPrefix) {
+    const isBookmarked = state.bookmarks.has(rec.id);
+    const doneCount = getRecipeCheckedCount(rec.id);
+    const pct = Math.round((doneCount / rec.steps.length) * 100);
+    const numStr = String(rec.id).padStart(2, "0");
+
+    const reposHTML = rec.repos.map(rno => {
+      const r = REPO_BY_NO.get(rno);
+      if (!r) return "";
+      const renamedNote = r.renamed ? ' <span style="font-size:11px;color:var(--ink-light);">(旧:' + escHtml(r.listed_repo) + ')</span>' : "";
+      const privPill = r.high_privilege ? ' <span class="priv-pill">🛡️ 隔離推奨</span>' : "";
+      return `
+        <div class="linked-repo-row">
+          <div class="linked-repo-main">
+            <span class="repo-no-tag">No.${r.no}</span>
+            <a class="repo-link" href="${escHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escHtml(r.canonical_repo)}</a>${renamedNote}
+            <span class="repo-star-mini" title="${r.stars.toLocaleString("ja-JP")} stars">★ ${formatStars(r.stars)}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+            <span class="lic-pill ${licenseClass(r.license_status)}" title="${escHtml(r.license_detail)}">${escHtml(r.license_badge)}</span>${privPill}
+            <button type="button" class="inspect-btn" data-inspect-repo="${r.no}">詳細</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const stepsHTML = rec.steps.map((step, idx) => {
+      const checked = isStepChecked(rec.id, idx);
+      return `
+        <label class="step-item ${checked ? "done" : ""}">
+          <input type="checkbox" data-check-recipe="${rec.id}" data-check-step="${idx}" ${checked ? "checked" : ""}>
+          <span><strong>Step ${idx + 1}：</strong>${escHtml(step)}</span>
+        </label>
+      `;
+    }).join("");
+
+    return `
+      <article class="recipe-card ${isBookmarked ? "bookmarked" : ""}" id="${idPrefix}recipe-card-${rec.id}">
+        <div class="recipe-top">
+          <div class="recipe-heading">
+            <div class="recipe-icon" aria-hidden="true">${rec.icon}</div>
+            <div>
+              <div class="recipe-num">RECIPE #${numStr}</div>
+              <h3 class="recipe-title">${escHtml(rec.title)}</h3>
+              <p class="recipe-subtitle">${escHtml(rec.subtitle)}</p>
+            </div>
+          </div>
+          <button type="button" class="bookmark-btn ${isBookmarked ? "active" : ""}" data-bookmark-recipe="${rec.id}">
+            ${isBookmarked ? "★ 週末の1本に選択中" : "☆ 週末の1本に選ぶ"}
+          </button>
+        </div>
+
+        <div class="meta-badges">
+          <span class="badge badge-skill">🎯 ${escHtml(rec.skill)}</span>
+          <span class="badge badge-time">⏱ ${escHtml(rec.time)}</span>
+          <span class="badge badge-cost">💰 ${escHtml(rec.cost)}</span>
+        </div>
+
+        <p class="recipe-vision">${escHtml(rec.vision)}</p>
+
+        <div class="ba-grid">
+          <div class="ba-box before">
+            <span class="ba-label">Before：AIポン出し</span>
+            ${escHtml(rec.before)}
+          </div>
+          <div class="ba-box after">
+            <span class="ba-label">After：趣味レベル</span>
+            ${escHtml(rec.after)}
+          </div>
+        </div>
+
+        <div>
+          <div class="section-mini-label">🔗 使うリポジトリの組み合わせ（クリックでGitHubへ）</div>
+          <div class="linked-repos">${reposHTML}</div>
+        </div>
+
+        <div class="caution-note">
+          <strong>💡 つまずき回避・安全メモ：</strong>${escHtml(rec.caution)}
+        </div>
+
+        <div class="checklist-box">
+          <div class="checklist-head">
+            <span class="section-mini-label" style="margin:0;">✅ 最初の週末にやる3ステップ</span>
+            <span style="font-size:11.5px;font-weight:800;color:${doneCount === 3 ? "var(--green-dark)" : "var(--ink-muted)"};">
+              ${doneCount === 3 ? "🎉 週末ミッション完了！" : doneCount + " / 3 完了"}
+            </span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          ${stepsHTML}
+        </div>
+      </article>
+    `;
+  }
+
+  function getFilteredRecipes() {
+    const f = state.recipeFilters;
+    const q = f.query.trim().toLowerCase();
+    return RECIPES.filter(rec => {
+      if (f.skill !== "all" && rec.skill !== f.skill) return false;
+      if (f.time !== "all" && rec.time !== f.time) return false;
+      if (f.cost !== "all" && rec.cost !== f.cost) return false;
+      if (f.bookmarkedOnly && !state.bookmarks.has(rec.id)) return false;
+      if (q) {
+        const repoNames = rec.repos.map(no => {
+          const r = REPO_BY_NO.get(no);
+          return r ? r.canonical_repo + " " + r.listed_repo + " " + r.summary : "";
+        }).join(" ");
+        const haystack = [
+          rec.title, rec.subtitle, rec.vision, rec.before, rec.after,
+          rec.skill, rec.time, rec.cost, rec.caution, rec.steps.join(" "), repoNames
+        ].join(" ").toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderRecipes() {
+    const list = getFilteredRecipes();
+    document.getElementById("recipeResultMeta").textContent = "表示中：" + list.length + " / " + RECIPES.length + " レシピ";
+    const container = document.getElementById("recipesContainer");
+
+    if (list.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <p style="font-size:16px;font-weight:700;color:var(--ink);margin:0 0 8px;">条件に合うレシピが見つかりませんでした</p>
+          <p style="margin:0 0 14px;font-size:13.5px;">条件を少しゆるめるか、「条件リセット」で全12レシピを表示してみてください。</p>
+          <button type="button" class="btn btn-primary" id="inlineResetRecipes">全12レシピを表示する</button>
+        </div>
+      `;
+      const btn = document.getElementById("inlineResetRecipes");
+      if (btn) btn.addEventListener("click", resetRecipeFilters);
+      return;
+    }
+
+    const stages = [1, 2, 3];
+    let html = "";
+    for (const st of stages) {
+      const stageItems = list.filter(r => r.stage === st);
+      if (stageItems.length === 0) continue;
+      const meta = STAGE_META[st];
+      html += `
+        <section class="stage-section">
+          <div class="stage-header ${meta.cls}">
+            <div>
+              <h2>${escHtml(meta.title)}</h2>
+              <p>${escHtml(meta.desc)}</p>
+            </div>
+            <span class="stat-pill">${stageItems.length} レシピ</span>
+          </div>
+          <div class="recipe-grid">
+            ${stageItems.map(rec => buildRecipeCardHTML(rec, "")).join("")}
+          </div>
+        </section>
+      `;
+    }
+    container.innerHTML = html;
+  }
+
+  function getFilteredRepos() {
+    const f = state.repoFilters;
+    const q = f.query.trim().toLowerCase();
+    let list = REPOS.filter(r => {
+      if (f.category !== "all" && String(r.category_no) !== String(f.category)) return false;
+      if (f.license === "safe" && !r.license_safe) return false;
+      if (f.license === "caution" && r.license_safe) return false;
+      if (f.tag !== "すべて" && !r.tags.includes(f.tag)) return false;
+      if (q) {
+        const hay = [
+          "no." + r.no, String(r.no),
+          r.canonical_repo, r.listed_repo,
+          r.category_name, r.lang,
+          r.spdx, r.license_note, r.license_badge,
+          r.summary, r.idea, r.tags.join(" ")
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    list = list.slice();
+    if (f.sort === "no-asc") list.sort((a, b) => a.no - b.no);
+    else if (f.sort === "stars-desc") list.sort((a, b) => b.stars - a.stars);
+    else if (f.sort === "stars-asc") list.sort((a, b) => a.stars - b.stars);
+    else if (f.sort === "pushed-desc") list.sort((a, b) => (b.pushed_at || "").localeCompare(a.pushed_at || "") || a.no - b.no);
+    return list;
+  }
+
+  function renderRepos() {
+    const list = getFilteredRepos();
+    document.getElementById("repoResultMeta").textContent = "表示中：" + list.length + " / " + REPOS.length + " リポジトリ";
+    const container = document.getElementById("reposContainer");
+
+    if (list.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state" style="grid-column:1 / -1;">
+          <p style="font-size:16px;font-weight:700;color:var(--ink);margin:0 0 8px;">該当するリポジトリがありません</p>
+          <p style="margin:0 0 14px;font-size:13.5px;">検索語やフィルタを変えてみてください。</p>
+          <button type="button" class="btn btn-primary" id="inlineResetRepos">全100リポジトリを表示</button>
+        </div>
+      `;
+      const btn = document.getElementById("inlineResetRepos");
+      if (btn) btn.addEventListener("click", resetRepoFilters);
+      return;
+    }
+
+    container.innerHTML = list.map(r => {
+      const renamedHTML = r.renamed
+        ? `<span class="repo-renamed">旧名: ${escHtml(r.listed_repo)}</span>`
+        : "";
+      const langHTML = r.lang ? `<span class="lang-chip">${escHtml(r.lang)}</span>` : "";
+      const relHTML = r.latest_release ? `<span class="lang-chip">🏷 ${escHtml(r.latest_release)}</span>` : "";
+      const privHTML = r.high_privilege
+        ? `<span class="priv-pill" title="ブラウザ・OS操作など高権限のためDockerやサンドボックス隔離環境での実行を強く推奨">🛡️ 高権限・Docker隔離推奨</span>`
+        : "";
+
+      const tagsHTML = r.tags.map(t =>
+        `<button type="button" class="build-tag" data-quick-tag="${escHtml(t)}">#${escHtml(t)}</button>`
+      ).join("");
+
+      const recipesHTML = r.recipes.map(rc =>
+        `<button type="button" class="recipe-backlink" data-jump-recipe="${rc.id}">🌿 レシピ#${String(rc.id).padStart(2, "0")} ${escHtml(rc.title)}</button>`
+      ).join("");
+
+      return `
+        <article class="repo-card" id="repo-card-${r.no}">
+          <div class="repo-card-head">
+            <div class="repo-name-block">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;flex-wrap:wrap;">
+                <span class="repo-no-tag">No.${r.no}</span>
+                ${langHTML}
+                ${relHTML}
+              </div>
+              <a class="repo-title-link" href="${escHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escHtml(r.canonical_repo)}</a>
+              ${renamedHTML}
+            </div>
+            <span class="star-pill" title="${r.stars.toLocaleString("ja-JP")} stars">★ ${formatStars(r.stars)}</span>
+          </div>
+
+          <div class="repo-cat-line">
+            <span class="cat-chip">分野${r.category_no}：${escHtml(r.category_name)}</span>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+            <span class="lic-pill ${licenseClass(r.license_status)}" title="${escHtml(r.license_detail)}">${escHtml(r.license_badge)}</span>
+            ${privHTML}
+          </div>
+
+          <div class="repo-idea">💡 ${escHtml(r.idea)}</div>
+          <p class="repo-summary">${escHtml(r.summary)}</p>
+
+          <div class="tag-row">
+            ${recipesHTML}
+            ${tagsHTML}
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function renderPlan() {
+    const selected = RECIPES.filter(r => state.bookmarks.has(r.id) || getRecipeCheckedCount(r.id) > 0);
+    const totalDone = RECIPES.reduce((acc, r) => acc + getRecipeCheckedCount(r.id), 0);
+    document.getElementById("planSummaryMeta").textContent =
+      "選択中：" + state.bookmarks.size + "レシピ ／ 進行中含む：" + selected.length + "件 ／ 完了ステップ：" + totalDone + " / " + (RECIPES.length * 3);
+
+    const container = document.getElementById("planContainer");
+    if (selected.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <p style="font-size:17px;font-weight:800;color:var(--ink);margin:0 0 8px;">まだ「週末の1本」が選ばれていません</p>
+          <p style="margin:0 0 16px;font-size:13.5px;">まずは「12の週末プロジェクトレシピ」タブで気になったカードの <strong>☆ 週末の1本に選ぶ</strong> を押してみましょう！</p>
+          <button type="button" class="btn btn-primary" id="goRecipesFromPlan">🌿 レシピ一覧を見る</button>
+        </div>
+      `;
+      const btn = document.getElementById("goRecipesFromPlan");
+      if (btn) btn.addEventListener("click", () => switchTab("recipes"));
+      return;
+    }
+
+    container.innerHTML = `<div class="recipe-grid">${selected.map(rec => buildRecipeCardHTML(rec, "plan-")).join("")}</div>`;
+  }
+
+  function copyPlanMarkdown() {
+    const selected = RECIPES.filter(r => state.bookmarks.has(r.id) || getRecipeCheckedCount(r.id) > 0);
+    if (selected.length === 0) {
+      showToast("先に「週末の1本に選ぶ」でレシピを選んでください");
+      return;
+    }
+    const lines = ["# 私の週末AI開発プラン", ""];
+    for (const rec of selected) {
+      lines.push("## #" + String(rec.id).padStart(2, "0") + " " + rec.title + "（" + rec.skill + " / " + rec.time + " / " + rec.cost + "）");
+      lines.push("- 使うリポジトリ：");
+      for (const rno of rec.repos) {
+        const r = REPO_BY_NO.get(rno);
+        if (r) lines.push("  - No." + r.no + " [" + r.canonical_repo + "](" + r.url + ")（★" + r.stars.toLocaleString("ja-JP") + " / " + r.license_label + "）");
+      }
+      lines.push("- 週末3ステップ：");
+      rec.steps.forEach((s, i) => {
+        const mark = isStepChecked(rec.id, i) ? "x" : " ";
+        lines.push("  - [" + mark + "] Step " + (i + 1) + ": " + s);
+      });
+      lines.push("");
+    }
+    const md = lines.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(md).then(() => {
+        showToast("📋 週末プランをMarkdownでコピーしました！");
+      }).catch(() => fallbackCopy(md));
+    } else {
+      fallbackCopy(md);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("📋 週末プランをMarkdownでコピーしました！");
+    } catch (e) {
+      showToast("コピーに失敗しました");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function syncRecipeControlUI() {
+    document.querySelectorAll("[data-filter-group]").forEach(group => {
+      const key = group.dataset.filterGroup;
+      group.querySelectorAll(".filter-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.value === state.recipeFilters[key]);
+      });
+    });
+    document.getElementById("recipeSearch").value = state.recipeFilters.query;
+    document.getElementById("bookmarkedOnlyToggle").checked = state.recipeFilters.bookmarkedOnly;
+  }
+
+  function syncRepoControlUI() {
+    document.getElementById("repoSearch").value = state.repoFilters.query;
+    document.getElementById("repoCategory").value = state.repoFilters.category;
+    document.getElementById("repoSort").value = state.repoFilters.sort;
+    document.querySelectorAll("#licenseFilterRow .filter-pill").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lic === state.repoFilters.license);
+    });
+    document.querySelectorAll("#buildTagFilterRow .filter-pill").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tag === state.repoFilters.tag);
+    });
+  }
+
+  function resetRecipeFilters() {
+    state.recipeFilters = { skill: "all", time: "all", cost: "all", query: "", bookmarkedOnly: false };
+    syncRecipeControlUI();
+    document.getElementById("gachaBanner").classList.remove("show");
+    renderRecipes();
+  }
+
+  function resetRepoFilters() {
+    state.repoFilters = { query: "", category: "all", license: "all", tag: "すべて", sort: "no-asc" };
+    syncRepoControlUI();
+    renderRepos();
+  }
+
+  function runGacha() {
+    const pool = getFilteredRecipes();
+    const candidates = pool.length > 0 ? pool : RECIPES;
+    let pick = candidates[Math.floor(Math.random() * candidates.length)];
+    if (candidates.length > 1 && pick.id === state.lastGachaId) {
+      pick = candidates[(candidates.indexOf(pick) + 1) % candidates.length];
+    }
+    state.lastGachaId = pick.id;
+    const banner = document.getElementById("gachaBanner");
+    document.getElementById("gachaText").innerHTML =
+      "🎲 今週末のおすすめは <strong>" + escHtml(pick.icon + " #" + String(pick.id).padStart(2, "0") + " " + pick.title) +
+      "</strong>（" + escHtml(pick.skill + " / " + pick.time + " / " + pick.cost) + "）！";
+    banner.classList.add("show");
+  }
+
+  function init() {
+    // Populate category dropdown
+    const catSel = document.getElementById("repoCategory");
+    const safeCount = REPOS.filter(r => r.license_safe).length;
+    const cautionCount = REPOS.length - safeCount;
+    const licBtns = document.querySelectorAll("#licenseFilterRow .filter-pill");
+    if (licBtns[1]) licBtns[1].textContent = "✅ 商用安心のみ (" + safeCount + ")";
+    if (licBtns[2]) licBtns[2].textContent = "⚠️ 要注意のみ (" + cautionCount + ")";
+
+    catSel.innerHTML = `<option value="all">全12分野（100リポジトリ）</option>` +
+      CATEGORIES.map(c => {
+        const cnt = REPOS.filter(r => r.category_no === c.no).length;
+        return `<option value="${c.no}">分野${c.no}：${escHtml(c.name)} (${cnt})</option>`;
+      }).join("");
+
+    // Populate build tag pills
+    const tagRow = document.getElementById("buildTagFilterRow");
+    tagRow.innerHTML = BUILD_TAGS.map(t => {
+      const cnt = t === "すべて" ? REPOS.length : REPOS.filter(r => r.tags.includes(t)).length;
+      return `<button type="button" class="filter-pill ${t === "すべて" ? "active" : ""}" data-tag="${escHtml(t)}">${escHtml(t)} (${cnt})</button>`;
+    }).join("");
+
+    // Tab listeners
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById("headerPlanBtn").addEventListener("click", () => switchTab("plan"));
+
+    // Recipe filter listeners
+    document.querySelectorAll("[data-filter-group]").forEach(group => {
+      const key = group.dataset.filterGroup;
+      group.addEventListener("click", e => {
+        const btn = e.target.closest(".filter-pill");
+        if (!btn) return;
+        state.recipeFilters[key] = btn.dataset.value;
+        syncRecipeControlUI();
+        renderRecipes();
+      });
+    });
+
+    document.getElementById("recipeSearch").addEventListener("input", e => {
+      state.recipeFilters.query = e.target.value;
+      renderRecipes();
+    });
+    document.getElementById("bookmarkedOnlyToggle").addEventListener("change", e => {
+      state.recipeFilters.bookmarkedOnly = e.target.checked;
+      renderRecipes();
+    });
+    document.getElementById("resetRecipeFilters").addEventListener("click", resetRecipeFilters);
+    document.getElementById("gachaBtn").addEventListener("click", runGacha);
+    document.getElementById("gachaJumpBtn").addEventListener("click", () => {
+      if (state.lastGachaId !== null) jumpToRecipe(state.lastGachaId);
+    });
+
+    // Repo filter listeners
+    document.getElementById("repoSearch").addEventListener("input", e => {
+      state.repoFilters.query = e.target.value;
+      renderRepos();
+    });
+    document.getElementById("repoCategory").addEventListener("change", e => {
+      state.repoFilters.category = e.target.value;
+      renderRepos();
+    });
+    document.getElementById("repoSort").addEventListener("change", e => {
+      state.repoFilters.sort = e.target.value;
+      renderRepos();
+    });
+    document.getElementById("licenseFilterRow").addEventListener("click", e => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      state.repoFilters.license = btn.dataset.lic;
+      syncRepoControlUI();
+      renderRepos();
+    });
+    document.getElementById("buildTagFilterRow").addEventListener("click", e => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      state.repoFilters.tag = btn.dataset.tag;
+      syncRepoControlUI();
+      renderRepos();
+    });
+    document.getElementById("resetRepoFilters").addEventListener("click", resetRepoFilters);
+
+    // Plan tab actions
+    document.getElementById("copyPlanMdBtn").addEventListener("click", copyPlanMarkdown);
+    document.getElementById("clearPlanBtn").addEventListener("click", () => {
+      if (state.bookmarks.size === 0 && Object.keys(state.checks).length === 0) return;
+      if (!confirm("選んだレシピとチェックリストの進捗をすべてリセットしますか？")) return;
+      state.bookmarks.clear();
+      state.checks = {};
+      saveJSON(STORAGE_BOOKMARKS, []);
+      saveJSON(STORAGE_CHECKS, {});
+      updateGlobalCounters();
+      renderRecipes();
+      renderPlan();
+      showToast("プランと進捗をリセットしました");
+    });
+
+    // Delegated clicks for cards (bookmarks, checklists, repo inspect, recipe jump, quick tags)
+    document.addEventListener("click", e => {
+      const bmBtn = e.target.closest("[data-bookmark-recipe]");
+      if (bmBtn) {
+        toggleBookmark(Number(bmBtn.dataset.bookmarkRecipe));
+        return;
+      }
+      const inspectBtn = e.target.closest("[data-inspect-repo]");
+      if (inspectBtn) {
+        jumpToRepo(Number(inspectBtn.dataset.inspectRepo));
+        return;
+      }
+      const jumpRecBtn = e.target.closest("[data-jump-recipe]");
+      if (jumpRecBtn) {
+        jumpToRecipe(Number(jumpRecBtn.dataset.jumpRecipe));
+        return;
+      }
+      const quickTag = e.target.closest("[data-quick-tag]");
+      if (quickTag) {
+        state.repoFilters.tag = quickTag.dataset.quickTag;
+        syncRepoControlUI();
+        renderRepos();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.addEventListener("change", e => {
+      const cb = e.target.closest("[data-check-recipe]");
+      if (cb) {
+        toggleStep(Number(cb.dataset.checkRecipe), Number(cb.dataset.checkStep));
+      }
+    });
+
+    updateGlobalCounters();
+    renderRecipes();
+    renderRepos();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
