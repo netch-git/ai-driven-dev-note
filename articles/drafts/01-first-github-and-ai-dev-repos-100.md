@@ -698,7 +698,8 @@ AI駆動開発のツールは便利である一方、**「外部コマンドを�
 
 なお、本記事のもとになった100リポジトリの構造化データ（CSV・JSONスナップショット）とGitHub API自動検証スクリプトは、以下のGitHubリポジトリで公開・管理しています。最新の更新状況を確認したい方はあわせてご覧ください。
 
-- 検証データ＆更新用リポジトリ：[netch-git/ai-driven-dev-note](https://github.com/netch-git/ai-driven-dev-note)
+- **ブラウザで遊べる体験型「週末プロジェクト逆引き図鑑」（無料・登録不要）**：[https://netch-git.github.io/ai-driven-dev-note/](https://netch-git.github.io/ai-driven-dev-note/)
+- **検証データ＆更新用リポジトリ**：[netch-git/ai-driven-dev-note](https://github.com/netch-git/ai-driven-dev-note)
 
 ### 次回以降の予定
 今後は、この100選をさらに掘り下げる実践記事をシリーズで公開していく予定です。

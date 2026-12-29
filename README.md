@@ -30,7 +30,17 @@ AI駆動開発（AI-Driven Development）に役立つGitHubリポジトリをは
     │   └── 02-what-you-can-build-from-ai-pomdashi-to-hobby-maker.md  # 記事02：AIポン出し卒業！個人で作れる12の週末プロジェクト
     └── interactive/                           # 読者向けインタラクティブWebツール（単一HTML・オフライン動作可）
         └── weekend-project-finder.html        # 12の週末レシピ診断＆全100リポジトリ「何を作れる？」逆引きエクスプローラー
+└── docs/                                      # GitHub Pages 公開ディレクトリ（main /docs）
+    ├── .nojekyll                              # Jekyll無効化
+    ├── index.html                             # 公開版インタラクティブ図鑑（OGPメタタグ付き）
+    └── og-cover.png                           # OGP / SNSプレビュー用カバー画像
 ```
+
+## 公開中のインタラクティブ図鑑（GitHub Pages）
+
+- **URL**: https://netch-git.github.io/ai-driven-dev-note/
+- ソース原本: [articles/interactive/weekend-project-finder.html](./articles/interactive/weekend-project-finder.html)
+- 公開配信先: `docs/index.html`（`main` ブランチの `/docs` フォルダからGitHub Pagesで自動公開）
 
 ## メタデータの再取得（スナップショット更新）
 

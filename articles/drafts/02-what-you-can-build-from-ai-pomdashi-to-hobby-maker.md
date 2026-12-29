@@ -490,6 +490,7 @@ AI駆動開発のいちばんの魅力は、**「プロのエンジニアじゃ�
 
 もし「そもそもGitHubの見方から確認したい」「今回登場しなかった他のリポジトリも全部見たい」という方は、シリーズの関連資料もあわせて活用してください。
 
+- **ブラウザで遊べる体験型「週末プロジェクト逆引き図鑑」（無料・登録不要）**：[https://netch-git.github.io/ai-driven-dev-note/](https://netch-git.github.io/ai-driven-dev-note/)
 - **第1回記事（GitHub超入門＋100選マップ）**：[01-first-github-and-ai-dev-repos-100.md](./01-first-github-and-ai-dev-repos-100.md)
 - **全100リポジトリ「何ができるか」完全逆引きカタログ**：[resources/repo-usecases-100.md](../../resources/repo-usecases-100.md)
 - **検証データ・記事原稿の公開GitHubリポジトリ**：[netch-git/ai-driven-dev-note](https://github.com/netch-git/ai-driven-dev-note)（`https://github.com/netch-git/ai-driven-dev-note`）
